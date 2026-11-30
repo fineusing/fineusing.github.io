@@ -15,7 +15,7 @@ const ldJson = locale === DEFAULT_LOCALE
         "name": "DeviceMirror",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "macOS",
-        "description": "Dual-mode USB & Wi-Fi AirPlay iOS screen and audio mirroring for Mac with 4K resolution, multi-device support, and MP4/GIF recording",
+        "description": "Dual-mode USB & Wi-Fi iOS and Android screen mirroring for Mac with Mac keyboard & mouse control for Android, Bluetooth HID remote control for iOS, 4K 60FPS resolution, multi-device sync, and MP4/GIF recording.",
         "url": "https://fineusing.com/devicemirror.html",
         "image": "https://fineusing.com/img/devicemirror-home.png",
         "screenshot": "https://fineusing.com/img/devicemirror-home.png",
@@ -25,15 +25,16 @@ const ldJson = locale === DEFAULT_LOCALE
             "priceCurrency": "USD"
         },
         "featureList": [
-            "USB 4K & Wi-Fi 2.5K Dual-Mode Mirroring",
-            "Simultaneous Multi-Device Screen Mirroring",
+            "iOS & Android USB (4K) & Wi-Fi (2.5K) Dual-Mode Mirroring",
+            "Control Android Directly with Mac Keyboard & Mouse",
+            "Bluetooth HID Keyboard & Mouse Emulation to Control iOS",
+            "Simultaneous Cross-OS Multi-Device Screen Mirroring",
             "Zero App Installation on iOS (Native AirPlay)",
             "Screen Recording to MP4, MOV, and GIF",
             "Real-Time High-Resolution Screenshots (PNG/JPEG)",
-            "Cast from 200+ Online Video Platforms",
-            "Lossless System Audio Sync & Speaker Playback"
+            "Cast from 200+ Online Video Platforms"
         ],
-        "permissions": "No app installation required on iOS devices"
+        "permissions": "No app installation required on iOS; Android uses USB/Wireless Debugging"
     }`
   : locale === "ja"
   ? `{
@@ -42,7 +43,7 @@ const ldJson = locale === DEFAULT_LOCALE
         "name": "DeviceMirror",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "macOS",
-        "description": "iPhone/iPadの画面と音声をMacにUSB有線（4K）およびWi-Fi（2.5K）で超低遅延ミラーリングするアプリ。複数台同時表示、MP4/MOV/GIF録画、200+動画サイト対応。",
+        "description": "iPhone・iPadおよびAndroidの画面と音声をMacにUSB有線（4K）およびWi-Fi（2.5K）で超低遅延ミラーリング。Macのキーボード＆マウスでAndroidを直接操作、さらにmacOSをBluetooth HIDマウス・キーボードとして認識させてiOSを遠隔操作可能。",
         "url": "https://fineusing.com/ja/devicemirror.html",
         "image": "https://fineusing.com/img/devicemirror-home.png",
         "screenshot": "https://fineusing.com/img/devicemirror-home.png",
@@ -52,13 +53,100 @@ const ldJson = locale === DEFAULT_LOCALE
             "priceCurrency": "JPY"
         },
         "featureList": [
-            "USB有線（最大4K）＆Wi-Fi（最大2.5K）双モード投映",
-            "複数デバイスの同時画面ミラーリング",
-            "iOS側アプリ不要（標準AirPlay対応）",
+            "iOS & Android USB有線（最大4K）＆Wi-Fi（最大2.5K）双モード投映",
+            "Macのキーボード＆マウスでAndroid端末を直接操作",
+            "Bluetooth HIDエミュレーションによるiPhone・iPadの遠隔操作",
+            "OSを超えた複数デバイスの同時画面ミラーリング",
             "MP4・MOV・GIF形式での画面録画",
             "リアルタイム高画質スクリーンショット（PNG/JPEG）",
             "200以上の動画配信サイトからの大画面キャスト",
             "システム音声の同期とMacスピーカー再生"
+        ],
+        "author": {
+            "@type": "Organization",
+            "name": "Fineusing"
+        }
+    }`
+  : locale === "tc"
+  ? `{
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "DeviceMirror",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "macOS",
+        "description": "支援 iOS 與 Android 的 USB/Wi-Fi 雙模投影到 Mac：最高 4K 畫質、支援 Mac 鍵鼠直控安卓裝置，以及透過藍牙將 macOS 模擬為 iOS 的滑鼠和鍵盤反控 iPhone/iPad。",
+        "url": "https://fineusing.com/tc/devicemirror.html",
+        "image": "https://fineusing.com/img/devicemirror-home.png",
+        "screenshot": "https://fineusing.com/img/devicemirror-home.png",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "TWD"
+        },
+        "featureList": [
+            "iOS 與 Android USB 有線（4K）與 Wi-Fi（2.5K）雙模投影",
+            "Mac 鍵盤與滑鼠直接反控 Android 手機",
+            "透過藍牙模擬鍵鼠免越獄反控 iPhone / iPad",
+            "支援 iPhone、iPad 與 Android 多台裝置同時鏡像",
+            "投影畫面錄製為 MP4 / MOV / GIF",
+            "即時截圖保存為 PNG 與 JPEG 格式",
+            "支援 200+ 影音網站大螢幕投射"
+        ],
+        "author": {
+            "@type": "Organization",
+            "name": "Fineusing"
+        }
+    }`
+  : locale === "fr"
+  ? `{
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "DeviceMirror",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "macOS",
+        "description": "Recopie d'écran iOS & Android sur Mac via USB (4K) et Wi-Fi (2,5K), avec contrôle clavier/souris d'Android et contrôle Bluetooth HID pour iPhone/iPad.",
+        "url": "https://fineusing.com/fr/devicemirror.html",
+        "image": "https://fineusing.com/img/devicemirror-home.png",
+        "screenshot": "https://fineusing.com/img/devicemirror-home.png",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "EUR"
+        },
+        "featureList": [
+            "Miroir iOS & Android USB 4K et Wi-Fi 2,5K",
+            "Contrôle d'Android avec clavier et souris du Mac",
+            "Émulation clavier/souris Bluetooth HID pour iOS",
+            "Synchronisation multi-appareils iOS & Android",
+            "Enregistrement MP4 / MOV / GIF"
+        ],
+        "author": {
+            "@type": "Organization",
+            "name": "Fineusing"
+        }
+    }`
+  : locale === "de"
+  ? `{
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "DeviceMirror",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "macOS",
+        "description": "Bildschirmspiegelung für iOS & Android auf Mac via USB (4K) und WLAN (2,5K) samt Mac-Tastatur/Maus-Steuerung für Android und Bluetooth-HID-Steuerung für iOS.",
+        "url": "https://fineusing.com/de/devicemirror.html",
+        "image": "https://fineusing.com/img/devicemirror-home.png",
+        "screenshot": "https://fineusing.com/img/devicemirror-home.png",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "EUR"
+        },
+        "featureList": [
+            "iOS & Android USB 4K & Wi-Fi 2,5K Spiegelung",
+            "Android mit Mac-Tastatur & -Maus steuern",
+            "Bluetooth-HID-Emulation für iPhone & iPad",
+            "Gleichzeitiges Multi-Geräte-Mirroring",
+            "Aufnahme als MP4 / MOV / GIF"
         ],
         "author": {
             "@type": "Organization",
@@ -71,7 +159,7 @@ const ldJson = locale === DEFAULT_LOCALE
         "name": "DeviceMirror",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "macOS",
-        "description": "USB有线与Wi-Fi双模投屏：将iOS设备屏幕与声音超清镜像到Mac，支持多设备并发、4K画质、MP4/GIF录制与200+视频平台大屏播放。",
+        "description": "支持 iOS 与 Android 的 USB 有线/Wi-Fi 双模投屏到 Mac：最高 4K 画质，支持 Mac 键鼠反控安卓设备，更可通过蓝牙将 macOS 模拟为 iOS 鼠标和键盘来免越狱反控 iPhone/iPad。",
         "url": "https://fineusing.com/cn/devicemirror.html",
         "image": "https://fineusing.com/img/devicemirror-home.png",
         "screenshot": "https://fineusing.com/img/devicemirror-home.png",
@@ -81,13 +169,13 @@ const ldJson = locale === DEFAULT_LOCALE
             "priceCurrency": "CNY"
         },
         "featureList": [
-            "USB有线（最高4K）与Wi-Fi（最高2.5K）双模投屏",
-            "支持多台iPhone/iPad同时并发镜像",
-            "免在iOS设备安装App（原生AirPlay协议）",
+            "iOS 与 Android USB 有线（最高4K）与 Wi-Fi（最高2.5K）双模投屏",
+            "使用 Mac 键盘和鼠标直接反控 Android 设备",
+            "通过蓝牙模拟鼠标和键盘免越狱反控 iPhone/iPad",
+            "支持多台 iOS 与 Android 设备同时并发镜像",
             "投屏画面录制为 MP4 / MOV / GIF",
             "实时截图保存为 PNG 与 JPEG 格式",
-            "支持腾讯、爱奇艺、YouTube等200+视频网站大屏投射",
-            "iOS系统音频无损同步与Mac扬声器监听"
+            "支持腾讯、爱奇艺、YouTube等200+视频网站大屏投射"
         ],
         "author": {
             "@type": "Organization",
@@ -110,63 +198,63 @@ const altDe = "https://fineusing.com/de/devicemirror.html";
   <Fragment slot="head">
     <title>
       {locale === DEFAULT_LOCALE
-        ? "DeviceMirror: iPhone Mirror for Mac | USB 4K & Wi-Fi AirPlay Screen Mirroring"
+        ? "DeviceMirror: Mirror & Control iPhone & Android on Mac | USB 4K, Wi-Fi & Bluetooth HID"
         : locale === "ja"
-        ? "DeviceMirror: iPhone画面をMacにミラーリング | USB 4K＆Wi-Fi AirPlay対応"
+        ? "DeviceMirror: iPhone・Android を Mac にミラーリング＆キーボード・マウス遠隔操作"
         : locale === "tc"
-        ? "DeviceMirror: iPhone/iPad 投影到 Mac | USB 4K 與 Wi-Fi 雙模鏡像錄影"
+        ? "DeviceMirror: iOS 與 Android 投影到 Mac | Mac 鍵鼠反控安卓與藍牙反控 iPhone"
         : locale === "fr"
-        ? "DeviceMirror: Mise en miroir iPhone sur Mac | USB 4K & Wi-Fi AirPlay"
+        ? "DeviceMirror: Miroir & Contrôle iPhone & Android sur Mac | USB 4K, Wi-Fi & Bluetooth"
         : locale === "de"
-        ? "DeviceMirror: iPhone Bildschirm auf Mac spiegeln | USB 4K & Wi-Fi AirPlay"
-        : "DeviceMirror: iPhone/iPad投屏到Mac | USB 4K与Wi-Fi双模镜像录制"}
+        ? "DeviceMirror: iPhone & Android auf Mac spiegeln & per Tastatur/Maus steuern"
+        : "DeviceMirror: iPhone与Android投屏到Mac | Mac键鼠反控安卓与蓝牙反控iOS"}
     </title>
     <meta
       name="title"
       content={
         locale === DEFAULT_LOCALE
-          ? "DeviceMirror - Dual-Mode USB & Wi-Fi iOS Screen Mirroring for Mac"
+          ? "DeviceMirror - iOS & Android Screen Mirroring + Mac Keyboard & Mouse Control"
           : locale === "ja"
-          ? "DeviceMirror - iPhone/iPad画面をMacに超低遅延ミラーリング＆録画"
+          ? "DeviceMirror - iPhone・Android 画面ミラーリング＆Mac キーボード・マウス逆操作"
           : locale === "tc"
-          ? "DeviceMirror - USB 4K 與 Wi-Fi 雙模：iPhone/iPad 螢幕聲音鏡像到 Mac"
+          ? "DeviceMirror - iOS 與 Android 雙模投影到 Mac，支援鍵鼠直控安卓與藍牙反控 iOS"
           : locale === "fr"
-          ? "DeviceMirror - Mise en miroir d'écran iOS sur Mac en USB & Wi-Fi"
+          ? "DeviceMirror - Miroir d'écran iOS & Android sur Mac et contrôle clavier/souris"
           : locale === "de"
-          ? "DeviceMirror - iOS-Bildschirmspiegelung auf Mac über USB & Wi-Fi"
-          : "DeviceMirror - USB 4K与Wi-Fi双模：iPhone/iPad屏幕声音镜像到Mac"
+          ? "DeviceMirror - iOS- & Android-Spiegelung auf Mac mit Tastatur- & Maussteuerung"
+          : "DeviceMirror - iOS与Android双模投屏到Mac，支持键鼠直控安卓与蓝牙反控iOS"
       }
     />
     <meta
       name="description"
       content={
         locale === DEFAULT_LOCALE
-          ? "Best iPhone mirror app for Mac. Mirror iOS screen and audio to Mac via USB (up to 4K) or Wi-Fi (up to 2.5K). Support multi-device mirroring, MP4/MOV/GIF recording, and 200+ video sites."
+          ? "Mirror both iOS and Android screens to Mac via USB (up to 4K) or Wi-Fi (up to 2.5K). Control Android directly with Mac keyboard & mouse, or control iPhone/iPad via Bluetooth HID without jailbreak."
           : locale === "ja"
-          ? "iPhoneやiPadの画面と音声をMacに超低遅延ミラーリング。USB有線（最大4K）＆Wi-Fi（最大2.5K）対応、複数台同時表示、MP4/MOV/GIF録画、200以上の動画配信サイトの大画面再生をサポート。"
+          ? "iPhone/iPadとAndroid両方の画面と音声をMacにUSB有線（最大4K）・Wi-Fi（最大2.5K）でミラーリング。Macのキーボード・マウスでAndroidを操作、さらにBluetooth経由でiOSも遠隔操作できます。"
           : locale === "tc"
-          ? "專業 Mac 版 iPhone/iPad 投影軟體。支援 USB 有線（最高 4K）與 Wi-Fi（最高 2.5K）雙模投影、多台設備同時鏡像、音畫同錄為 MP4/MOV/GIF、即時 PNG/JPEG 截圖以及 200+ 主流影音網站大螢幕投放。"
+          ? "專業 Mac 版全平台投影與反控軟體。支援 iOS 與 Android 透過 USB（4K）/ Wi-Fi（2.5K）投影到 Mac，使用 Mac 鍵鼠直控安卓裝置，並可透過藍牙模擬滑鼠鍵盤免越獄反控 iPhone/iPad。"
           : locale === "fr"
-          ? "Diffusez l'écran et le son de votre iPhone/iPad sur Mac via USB (jusqu'à 4K) ou Wi-Fi (jusqu'à 2.5K). Enregistrement vidéo et prise en charge multi-appareils."
+          ? "Diffusez l'écran de votre iPhone, iPad et Android sur Mac via USB (4K) ou Wi-Fi (2,5K). Contrôlez Android avec le clavier et la souris du Mac, et contrôlez iOS par émulation Bluetooth HID."
           : locale === "de"
-          ? "Spiegeln Sie Bildschirm und Audio von iPhone/iPad auf den Mac via USB (bis 4K) oder Wi-Fi (bis 2,5K). Videoaufnahme und Multi-Geräte-Unterstützung."
-          : "专业Mac版iPhone/iPad投屏软件。支持USB有线（最高4K）与Wi-Fi（最高2.5K）双模投屏、多台设备同时镜像、音画同录为MP4/MOV/GIF、实时PNG/JPEG截图以及200+主流视频网站大屏投射。"
+          ? "Spiegeln Sie iPhone, iPad und Android über USB (bis 4K) oder WLAN (bis 2,5K) auf den Mac. Steuern Sie Android direkt per Mac-Tastatur & -Maus und bedienen Sie iOS kabellos via Bluetooth-HID."
+          : "专业Mac版全平台投屏与反控软件。支持iOS与Android通过USB(4K)/Wi-Fi(2.5K)双模投屏到Mac，用Mac键鼠直控安卓手机，更支持通过蓝牙模拟键鼠免越狱反控iPhone/iPad。"
       }
     />
     <meta
       name="keywords"
       content={
         locale === DEFAULT_LOCALE
-          ? "DeviceMirror, iPhone mirror for Mac, screen mirroring iPhone to Mac, AirPlay Mac, 4K screen mirroring, mirror iPad to Mac, record iPhone screen on Mac, multi-device mirroring, iOS screen recording GIF"
+          ? "DeviceMirror, iPhone mirror for Mac, Android screen mirror Mac, control Android from Mac, Bluetooth control iPhone from Mac, mirror Android to MacBook USB WiFi, multi-device mirroring, record phone screen on Mac"
           : locale === "ja"
-          ? "DeviceMirror, iPhone ミラーリング Mac, iPhone 画面共有 Mac, AirPlay ミラーリング Mac, iPad ミラーリング, スマホ画面 Mac 録画, 4K ミラーリング, 複数台 同時 ミラーリング, スマホ 画面録画 GIF"
+          ? "DeviceMirror, iPhone ミラーリング Mac, Android ミラーリング Mac, Mac Android 操作 キーボード マウス, Mac Bluetooth iPhone 操作, 画面共有 Mac USB 4K, 複数台 同時 ミラーリング"
           : locale === "tc"
-          ? "DeviceMirror, iPhone投影Mac, iPad投影Mac, Mac接收AirPlay, USB投影4K, 手機投影錄影GIF, 蘋果手機鏡像到電腦, 多台iPhone同時投影, 影片投放Mac"
+          ? "DeviceMirror, Android投影Mac, iPhone投影Mac, Mac控制安卓手機, Mac鍵鼠操作Android, Mac藍牙反控iPhone, 輔助觸控, USB投影4K, 多裝置同螢幕"
           : locale === "fr"
-          ? "DeviceMirror, recopie de l'ecran iphone sur mac, airplay mac, partage ecran iphone mac, enregistrer ecran iphone sur mac"
+          ? "DeviceMirror, miroir android mac, recopie ecran iphone mac, controler android depuis mac, controler iphone bluetooth mac, usb 4k wifi"
           : locale === "de"
-          ? "DeviceMirror, iPhone auf Mac spiegeln, AirPlay Mac, iOS Bildschirmaufnahme Mac, iPad auf Mac spiegeln"
-          : "DeviceMirror, iPhone投屏Mac, iPad投屏Mac, Mac接收AirPlay, USB投屏4K, 手机投屏录制GIF, 苹果手机镜像到电脑, 多台iPhone同时投屏, 腾讯视频投屏Mac, 爱奇艺投屏Mac"
+          ? "DeviceMirror, Android auf Mac spiegeln, iPhone auf Mac spiegeln, Android von Mac steuern, iPhone Bluetooth Steuerung Mac"
+          : "DeviceMirror, Android投屏Mac, 安卓投屏Mac, Mac反控安卓, Mac键盘鼠标控制Android, Mac蓝牙反控iPhone, iPhone投屏Mac, 多机同屏, USB投屏4K"
       }
     />
     <meta name="author" content="Fineusing" />
@@ -176,32 +264,32 @@ const altDe = "https://fineusing.com/de/devicemirror.html";
       property="og:title"
       content={
         locale === DEFAULT_LOCALE
-          ? "DeviceMirror - AirPlay Screen Mirroring for iPhone/iPad to Mac"
+          ? "DeviceMirror - Mirror & Control iPhone & Android on Mac"
           : locale === "ja"
-          ? "DeviceMirror: iPhone画面をMacにミラーリング | AirPlay 画面ミラーリング"
+          ? "DeviceMirror: iPhone・Android を Mac にミラーリング＆遠隔操作"
           : locale === "tc"
-          ? "DeviceMirror - iPhone/iPad 到 Mac 的 AirPlay 螢幕鏡像"
+          ? "DeviceMirror - iOS 與 Android 投影到 Mac 及跨螢幕反控"
           : locale === "fr"
-          ? "DeviceMirror - Recopie d'écran AirPlay iPhone/iPad sur Mac"
+          ? "DeviceMirror - Miroir & Contrôle iOS et Android sur Mac"
           : locale === "de"
-          ? "DeviceMirror - AirPlay Bildschirmspiegelung für iPhone/iPad auf Mac"
-          : "DeviceMirror - iPhone/iPad 到 Mac 的 AirPlay 屏幕镜像"
+          ? "DeviceMirror - iOS & Android auf Mac spiegeln und steuern"
+          : "DeviceMirror - iOS与Android投屏到Mac及键鼠跨屏反控"
       }
     />
     <meta
       property="og:description"
       content={
         locale === DEFAULT_LOCALE
-          ? "Mirror your iPhone and iPad screens to Mac with DeviceMirror"
+          ? "Mirror iPhone, iPad, and Android to Mac, control Android with keyboard & mouse, and control iOS via Bluetooth."
           : locale === "ja"
-          ? "iPhone/iPad の画面を Mac の大画面に超低遅延でミラーリング。ゲーム実況や動画視聴に最適。"
+          ? "iPhone・iPad・Android を Mac に超低遅延ミラーリング。Mac からの Android 操作や Bluetooth による iOS 遠隔操作にも対応。"
           : locale === "tc"
-          ? "使用 DeviceMirror 將您的 iPhone 和 iPad 螢幕鏡像到 Mac"
+          ? "使用 DeviceMirror 將 iOS 與 Android 投影到 Mac，用 Mac 鍵鼠直控安卓，藍牙反控 iOS。"
           : locale === "fr"
-          ? "Diffusez l'écran de votre iPhone et iPad sur votre Mac avec DeviceMirror."
+          ? "Diffusez et contrôlez vos appareils iOS et Android depuis votre Mac avec DeviceMirror."
           : locale === "de"
-          ? "Spiegeln Sie Ihre iPhone- und iPad-Bildschirme mit DeviceMirror auf den Mac."
-          : "使用 DeviceMirror 将您的 iPhone 和 iPad 屏幕镜像到 Mac"
+          ? "Spiegeln und steuern Sie iOS- und Android-Geräte direkt vom Mac aus."
+          : "使用 DeviceMirror 将 iPhone/iPad 与 Android 投屏到 Mac，支持 Mac 键鼠反控安卓与蓝牙反控 iOS。"
       }
     />
     <meta property="og:type" content="website" />
@@ -280,7 +368,7 @@ const altDe = "https://fineusing.com/de/devicemirror.html";
         </div>
       </div>
 
-      <div class="flex flex-col md:flex-row-reverse items-center gap-12">
+      <div class="flex flex-col md:flex-row-reverse items-center gap-12 mb-20">
         <div class="w-full md:w-1/2">
           <div
             class="rounded-xl bg-gray-100 aspect-video flex items-center justify-center border border-gray-200 shadow-lg transform rotate-2 hover:rotate-0 transition-transform duration-500 overflow-hidden"
@@ -291,6 +379,34 @@ const altDe = "https://fineusing.com/de/devicemirror.html";
         <div class="w-full md:w-1/2">
           <h3 class="text-3xl font-bold mb-4 text-slate-900">{dict.devicemirror.showcase[1].title}</h3>
           <p class="text-lg text-slate-500">{dict.devicemirror.showcase[1].body}</p>
+        </div>
+      </div>
+
+      <div class="flex flex-col md:flex-row items-center gap-12 mb-20">
+        <div class="w-full md:w-1/2">
+          <div
+            class="rounded-xl bg-gray-100 aspect-video flex items-center justify-center border border-gray-200 shadow-lg transform -rotate-2 hover:rotate-0 transition-transform duration-500 overflow-hidden"
+          >
+            <img src="/img/devicemirror-control-android.png" alt="Control Android from Mac" class="w-full h-full object-cover rounded-xl" />
+          </div>
+        </div>
+        <div class="w-full md:w-1/2">
+          <h3 class="text-3xl font-bold mb-4 text-slate-900">{dict.devicemirror.showcase[2].title}</h3>
+          <p class="text-lg text-slate-500">{dict.devicemirror.showcase[2].body}</p>
+        </div>
+      </div>
+
+      <div class="flex flex-col md:flex-row-reverse items-center gap-12">
+        <div class="w-full md:w-1/2">
+          <div
+            class="rounded-xl bg-gray-100 aspect-video flex items-center justify-center border border-gray-200 shadow-lg transform rotate-2 hover:rotate-0 transition-transform duration-500 overflow-hidden"
+          >
+            <img src="/img/devicemirror-control-ios.png" alt="Control iOS via Bluetooth from Mac" class="w-full h-full object-cover rounded-xl" />
+          </div>
+        </div>
+        <div class="w-full md:w-1/2">
+          <h3 class="text-3xl font-bold mb-4 text-slate-900">{dict.devicemirror.showcase[3].title}</h3>
+          <p class="text-lg text-slate-500">{dict.devicemirror.showcase[3].body}</p>
         </div>
       </div>
     </div>

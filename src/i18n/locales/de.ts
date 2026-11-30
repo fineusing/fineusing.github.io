@@ -7,7 +7,7 @@ export const de = {
       contact: "Kontakt",
       privacy: "Datenschutz",
       apppadTag: "Native Launchpad-Alternative für macOS",
-      devicemirrorTag: "iPhone & iPad Bildschirmspiegelung auf Mac",
+      devicemirrorTag: "iOS & Android Spiegeln + Mac-Steuerung",
       aconverterTag: "Universeller Audiokonverter & Klingelton-Ersteller",
       rightlyTag: "Finder Rechtsklick-Toolkit",
       zipgoTag: "Finder Kontextmenü-Archivierer",
@@ -29,10 +29,10 @@ export const de = {
       apppadBody:
         "AppPad belebt und perfektioniert das klassische visuelle Launchpad-Erlebnis auf macOS 26 Tahoe und neueren Systemen. Mit frei anpassbaren Rasterdichten, Vollbild- und Schwebefenster-Modi, Tiefendeinstallation per Rechtsklick und geschmeidigen Trackpad-Pinch-Gesten.",
       devicemirrorTitle: "DeviceMirror",
-      devicemirrorSubtitle: "Ultraniedrige Latenz: iOS-Bildschirm- & Audio-Spiegelung auf Mac",
-      devicemirrorHeading: "Duale Übertragung: USB 4K & Wi-Fi 2,5K, Multi-Geräte-Synchronisierung und Bildschirmaufnahme",
+      devicemirrorSubtitle: "iOS & Android Bildschirmspiegelung + Steuerung per Mac-Tastatur & -Maus",
+      devicemirrorHeading: "USB 4K & Wi-Fi 2,5K Spiegelung, Android-Direktsteuerung & iOS-Bluetooth-Steuerung",
       devicemirrorBody:
-        "DeviceMirror spiegelt Bildschirm und Audio von iPhone und iPad verzögerungsfrei per USB-Kabel oder WLAN (AirPlay) auf Ihren Mac. Keine App-Installation auf dem iOS-Gerät erforderlich. Genießen Sie über 200 Videoportale auf dem großen Monitor, 4K 60FPS Mobile Gaming ohne Lags, Audiowiedergabe über Mac-Lautsprecher und Direktaufnahmen als MP4, MOV oder GIF.",
+        "Spiegeln Sie iPhone, iPad und Android via USB oder WLAN mit bis zu 4K 60FPS auf Ihren Mac. Steuern Sie Android-Geräte direkt mit Mac-Tastatur und -Maus oder emulieren Sie eine Bluetooth-HID-Tastatur samt Maus für iOS ohne Jailbreak — inklusive MP4/MOV/GIF-Aufnahme und Multi-Geräte-Anzeige.",
       aconverterTitle: "AConverter",
       aconverterSubtitle: "Universeller Audiokonverter & Klingelton-Editor für Mac",
       aconverterHeading: "Beliebige Audioformate konvertieren, Ton aus Videos extrahieren und Klingeltöne schneiden mit 8 Threads",
@@ -55,7 +55,7 @@ export const de = {
         "Basiert auf einer modernen FUSE-T Userspace-Architektur über das NFS v4 Protokoll. Schließen Sie externe NTFS-Festplatten für sofortigen Lese- und Schreibzugriff an oder formatieren Sie USB-Sticks direkt auf dem Mac in sauberes NTFS — ohne SIP-Deaktivierung und ohne risikobehaftete Kernel-Erweiterungen.",
       ctaTitle: "Starten Sie noch heute mit Fineusing-Apps",
       ctaBody:
-        "DeviceMirror spiegelt den Bildschirm Ihrer iOS-Geräte auf den Mac — ideal zum Ansehen von Filmen, für mobile Spiele, Musikgenuss und professionelle Demopräsentationen auf dem großen Display.",
+        "DeviceMirror spiegelt iOS- & Android-Bildschirme auf den Mac, steuert Android direkt per Mac-Tastatur und -Maus und bedient iPhone/iPad drahtlos via Bluetooth HID.",
       ctaPrimary: "Laden",
       ctaSecondary: "Mehr erfahren →",
       learnMore: "Mehr erfahren"
@@ -117,51 +117,75 @@ export const de = {
     },
     devicemirror: {
       title: "DeviceMirror",
-      subtitle: "Duale USB- & Wi-Fi-Bildschirm- und Audiospiegelung von iOS auf Mac mit Multi-Geräte-Support, 4K-Auflösung und integrierter Aufnahme",
+      subtitle: "Plattformübergreifendes USB- & Wi-Fi-Screen-Mirroring für iOS und Android auf Mac — mit Mac-Steuerung für Android & Bluetooth-HID-Steuerung für iOS",
       cta: "Kostenloser Download",
       downloadUrl: "https://apps.apple.com/app/id1598771178",
       features: [
         {
-          title: "Duale Verbindung: USB-Kabel & Wi-Fi AirPlay",
-          body: "Unterstützt kabelloses AirPlay-Mirroring und direkte Verbindung per USB-Kabel. Auf dem iPhone oder iPad muss keinerlei zusätzliche Software installiert werden."
+          title: "iOS & Android Bildschirmspiegelung vereint",
+          body: "Unterstützt sowohl iPhone/iPad (natives AirPlay & USB ohne App) als auch Android-Geräte (USB-Debugging & WLAN-Debugging) auf einer gemeinsamen Mac-Oberfläche."
         },
         {
-          title: "Gleichzeitige Spiegelung mehrerer Geräte",
-          body: "Überwinden Sie die Beschränkung auf ein einzelnes Gerät. Spiegeln Sie mehrere iPhones und iPads gleichzeitig nebeneinander auf ein Mac-Display für App-Tests und direkte Vergleiche."
+          title: "Android mit Mac-Tastatur & -Maus steuern",
+          body: "Klicken, scrollen, wischen, Zurück/Home bedienen und Texte blitzschnell auf der Mac-Tastatur tippen — direkt im gespiegelten Android-Fenster, ohne zum Handy zu greifen."
         },
         {
-          title: "Kabelgebundene USB-Verbindung bis zu 4K",
-          body: "Ermöglicht 720P-, 1080P- und gestochen scharfe 4K-Auflösungen über USB mit flüssigen 60 FPS und minimaler Latenz — perfekt für Gaming und professionelle Präsentationen."
+          title: "Bluetooth-HID-Tastatur & -Maus für iOS",
+          body: "Verwandeln Sie macOS in eine drahtlose Bluetooth-Tastatur und -Maus für iPhone oder iPad — ganz ohne Jailbreak und mit integrierter AssistiveTouch-Einrichtungshilfe."
+        },
+        {
+          title: "Kabelgebundene USB-Verbindung bis zu 4K 60FPS",
+          body: "Gestochen scharfe 720P-, 1080P- und 4K-Auflösung über USB-Kabel mit flüssigen 60 FPS und minimaler Latenz — ideal für Gaming und Live-Demos."
         },
         {
           title: "Kabellose Wi-Fi-Spiegelung bis zu 2,5K",
-          body: "Übertragen Sie den Bildschirm kabellos im lokalen Netzwerk mit bis zu 2,5K Auflösung. Maximale Bequemlichkeit für Meetings, Schulungen oder entspanntes Medien-Streaming im Wohnzimmer."
+          body: "Übertragen Sie iOS- und Android-Bildschirme kabellos im lokalen Netzwerk mit bis zu 2,5K Auflösung — perfekt für Meetings, Vorträge und entspanntes Streaming."
+        },
+        {
+          title: "Gleichzeitige Multi-Geräte-Anzeige über beide OS",
+          body: "Spiegeln Sie mehrere iPhones, iPads und Android-Smartphones gleichzeitig nebeneinander auf ein Mac-Display für effizientes Cross-Platform-Testing."
         },
         {
           title: "Bildschirmaufnahme als MP4, MOV & GIF",
-          body: "Zeichnen Sie den gespiegelten Bildschirminhalt samt Systemton direkt auf Ihrem Mac als MP4, MOV oder animiertes GIF auf, ohne wertvollen Speicherplatz auf dem Mobiltelefon zu belegen."
+          body: "Zeichnen Sie iOS- oder Android-Bildschirme samt Ton direkt auf Ihrem Mac als MP4, MOV oder animiertes GIF auf, ohne den Smartphone-Speicher zu belasten."
         },
         {
-          title: "Echtzeit-Screenshots (PNG & JPEG)",
-          body: "Erstellen Sie mit einem einzigen Klick hochauflösende Momentaufnahmen im verlustfreien PNG- oder kompakten JPEG-Format direkt auf dem Mac."
+          title: "Sofortige Screenshots per Klick (PNG & JPEG)",
+          body: "Erstellen Sie hochauflösende Schnappschüsse über die schwebende Seitenleiste als verlustfreies PNG oder kompaktes JPEG für Dokumentation und Bug-Reports."
         },
         {
           title: "Streaming von über 200 Videoplattformen",
-          body: "Spiegeln Sie Filme, Serien und Livestreams von YouTube und über 200 weiteren Online-Videoportalen mühelos auf den großen Mac-Bildschirm."
+          body: "Spiegeln Sie Filme, Serien und Livestreams von YouTube, Twitch und über 200 Online-Videoportalen direkt auf das Retina-Display Ihres Mac."
         },
         {
-          title: "Verlustfreie Audiosynchronisation über Mac-Lautsprecher",
-          body: "Übertragen Sie den Systemton von iOS in glasklarer Qualität auf die Lautsprecher Ihres Mac. Hören Sie Musik, Podcasts und Videoinhalte mit vollem Klang."
+          title: "Verlustfreie Audiosynchronisation auf Mac-Boxen",
+          body: "Übertragen Sie Systemaudio, Musik, Podcasts und Spielsound präzise synchron auf die Lautsprecher Ihres Mac."
+        },
+        {
+          title: "Schwebende Seitenleiste & Immer-im-Vordergrund",
+          body: "Jedes Spiegelfenster bietet eine einklappbare Seitenleiste für Pin-on-Top, Android Zurück/Home-Tasten, Aufnahme-Timer, Screenshots und Stummschaltung."
+        },
+        {
+          title: "100 % lokale Verbindung & klare Einrichtungs-Guides",
+          body: "Videostreams und Eingabesignale bleiben lokal auf USB, WLAN oder Bluetooth. Integrierte Schritt-für-Schritt-Anleitungen führen sicher durch Debugging und Kopplung."
         }
       ],
       showcase: [
         {
-          title: "Filme, Musik und Gaming auf dem großen Monitor",
-          body: "Streamen Sie HD-Filme von YouTube und über 200 Videoseiten auf das Retina-Display Ihres Mac. Erleben Sie mobile Games in 4K bei 60 FPS ohne Verzögerung und hören Sie iPhone-Musik über Mac-Boxen."
+          title: "Filme, Musik und Mobile Gaming auf dem großen Bildschirm",
+          body: "Streamen Sie HD-Videos von YouTube und über 200 Portalen auf Ihr Mac-Display. Genießen Sie iOS- und Android-Games in 4K 60FPS über USB ohne Lags und erleben Sie satten Sound über Mac-Lautsprecher."
         },
         {
-          title: "Online-Kurse, App-Präsentationen und Multi-Geräte-Tests",
-          body: "Erstellen Sie Videoanleitungen im MP4-, MOV- oder GIF-Format mit Screenshots in Echtzeit. Schließen Sie mehrere Testgeräte parallel an für effizientes Qualitätsmanagement auf einem Bildschirm."
+          title: "Online-Kurse, Demos & iOS/Android Parallelvergleich",
+          body: "Zeichnen Sie App-Walkthroughs direkt als MP4, MOV oder GIF samt PNG-Screenshots auf dem Mac auf und vergleichen Sie iOS- sowie Android-Testgeräte nebeneinander."
+        },
+        {
+          title: "Volle Kontrolle über Android mit Mac-Tastatur und -Maus",
+          body: "Unterbrechen Sie Ihren Workflow nicht mehr für Benachrichtigungen. Beantworten Sie Chats auf der mechanischen Mac-Tastatur, scrollen Sie per Mausrad durch Feeds und steuern Sie echte Android-Hardware vom Schreibtisch aus."
+        },
+        {
+          title: "Bluetooth-HID-Emulation für iPhone- & iPad-Fernsteuerung",
+          body: "Apples Universelle Steuerung klammert das iPhone aus — DeviceMirror schließt diese Lücke. Koppeln Sie Ihren Mac als natives Bluetooth-Eingabegerät und steuern Sie Zeiger und Texteingabe auf iOS ohne Jailbreak."
         }
       ]
     },

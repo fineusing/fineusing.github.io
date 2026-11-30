@@ -37,7 +37,7 @@ const ldJson = locale === DEFAULT_LOCALE
             "name": "DeviceMirror",
             "applicationCategory": "MultimediaApplication",
             "operatingSystem": "macOS",
-            "description": "AirPlay screen mirroring for iPhone and iPad to Mac with wireless and wired support"
+            "description": "USB & Wi-Fi screen mirroring for iOS & Android to Mac, with Mac keyboard/mouse control for Android and Bluetooth HID control for iOS"
         },
         {
             "@type": "SoftwareApplication",
@@ -89,7 +89,7 @@ const ldJson = locale === DEFAULT_LOCALE
             "name": "DeviceMirror",
             "applicationCategory": "MultimediaApplication",
             "operatingSystem": "macOS",
-            "description": "iPhone/iPad の画面を Mac に超低遅延ミラーリング"
+            "description": "iPhone・iPad・Android画面をMacに超低遅延ミラーリング。Macキーボード/マウスによるAndroid操作やBluetooth HIDによるiOS遠隔操作に対応"
         },
         {
             "@type": "SoftwareApplication",
@@ -141,7 +141,7 @@ const ldJson = locale === DEFAULT_LOCALE
             "name": "DeviceMirror",
             "applicationCategory": "MultimediaApplication",
             "operatingSystem": "macOS",
-            "description": "iPhone/iPad 螢幕鏡像投影到 Mac"
+            "description": "iOS 與 Android 螢幕投影到 Mac，支援 Mac 鍵鼠反控安卓與藍牙反控 iOS"
         },
         {
             "@type": "SoftwareApplication",
@@ -199,7 +199,7 @@ const ldJson = locale === DEFAULT_LOCALE
             "name": "DeviceMirror",
             "applicationCategory": "MultimediaApplication",
             "operatingSystem": "macOS",
-            "description": "iPhone/iPad 屏幕镜像投屏到 Mac"
+            "description": "iOS 与 Android 屏幕镜像投屏到 Mac，支持 Mac 键鼠反控安卓与蓝牙模拟反控 iOS"
         },
         {
             "@type": "SoftwareApplication",
@@ -242,16 +242,16 @@ const altDe = "https://fineusing.com/de/";
   <Fragment slot="head">
     <title>
       {locale === DEFAULT_LOCALE
-        ? "Fineusing: macOS 26 Tahoe Launchpad Alternative & iPhone Screen Mirroring"
+        ? "Fineusing: macOS 26 Tahoe Launchpad Alternative, iOS/Android Mirroring & Control"
         : locale === "ja"
         ? "Fineusing: Macユーザーのための革新的な生産性・実用ユーティリティ"
         : locale === "tc"
-        ? "Fineusing: macOS 26 Tahoe 啟動台替代方案與 iPhone 螢幕鏡像到 Mac"
+        ? "Fineusing: macOS 26 Tahoe 啟動台替代方案與 iOS/Android 投影反控工具"
         : locale === "fr"
         ? "Fineusing: Applications Mac exceptionnelles & Utilitaires de productivité"
         : locale === "de"
         ? "Fineusing: Innovative Produktivitäts-Apps & Dienstprogramme für macOS"
-        : "Fineusing: macOS 26 Tahoe启动台替代品与iPhone屏幕镜像到Mac"}
+        : "Fineusing: macOS 26 Tahoe启动台替代品与iOS/Android投屏反控工具"}
     </title>
     <meta
       name="description"
@@ -273,16 +273,16 @@ const altDe = "https://fineusing.com/de/";
       name="keywords"
       content={
         locale === DEFAULT_LOCALE
-          ? "Fineusing, NTFSSync, NTFS for Mac, read write NTFS, ZipGo, Rightly, AppPad, DeviceMirror, AConverter, Mac utility apps, Swift development"
+          ? "Fineusing, NTFSSync, NTFS for Mac, read write NTFS, ZipGo, Rightly, AppPad, DeviceMirror, AConverter, Android screen mirror Mac, control Android from Mac, Bluetooth control iPhone from Mac, Mac utility apps, Swift development"
           : locale === "ja"
-          ? "Fineusing, ZipGo, Rightly, NTFSSync, AppPad, DeviceMirror, AConverter, Mac ユーティリティ, Mac 便利アプリ, Mac NTFS 読み書き, Mac zip 解凍 文字化け"
+          ? "Fineusing, ZipGo, Rightly, NTFSSync, AppPad, DeviceMirror, AConverter, Android ミラーリング Mac, Mac Android 操作, Mac Bluetooth iPhone 操作, Mac ユーティリティ"
           : locale === "tc"
-          ? "Fineusing, NTFSSync, NTFS 讀寫, NTFS for Mac, ZipGo, Rightly, AppPad, DeviceMirror, AConverter, Mac實用工具, Swift 開發"
+          ? "Fineusing, NTFSSync, NTFS 讀寫, ZipGo, Rightly, AppPad, DeviceMirror, AConverter, Android投影Mac, Mac控制安卓, Mac藍牙反控iPhone, Mac實用工具"
           : locale === "fr"
-          ? "Fineusing, NTFSSync, NTFS pour Mac, ZipGo, Rightly, AppPad, DeviceMirror, AConverter, utilitaires Mac"
+          ? "Fineusing, NTFSSync, NTFS pour Mac, ZipGo, Rightly, AppPad, DeviceMirror, AConverter, miroir android mac, controler iphone bluetooth mac"
           : locale === "de"
-          ? "Fineusing, NTFSSync, NTFS für Mac, ZipGo, Rightly, AppPad, DeviceMirror, AConverter, Mac Dienstprogramme"
-          : "Fineusing, NTFSSync, NTFS 读写, NTFS for Mac, ZipGo, Rightly, AppPad, DeviceMirror, AConverter, Mac实用工具, Swift 开发"
+          ? "Fineusing, NTFSSync, NTFS für Mac, ZipGo, Rightly, AppPad, DeviceMirror, AConverter, Android auf Mac spiegeln, iPhone Bluetooth Steuerung Mac"
+          : "Fineusing, NTFSSync, NTFS 读写, ZipGo, Rightly, AppPad, DeviceMirror, AConverter, Android投屏Mac, Mac反控安卓, Mac蓝牙反控iPhone, Mac实用工具"
       }
     />
 
@@ -350,47 +350,6 @@ const altDe = "https://fineusing.com/de/";
       <div class="max-w-4xl mx-auto px-6 text-center">
         <div class="flex flex-col items-center justify-center mb-6">
           <div class="w-24 h-24 bg-gradient-to-br from-500 to-600 rounded-2xl shadow-lg mb-4 flex items-center justify-center text-white text-3xl font-bold">
-            <img src="/img/rightly-logo.png" alt="Rightly logo" />
-          </div>
-          <h2 class="text-3xl md:text-4xl font-bold text-slate-900">{dict.home.rightlyTitle}</h2>
-          <p class="text-lg text-slate-500 mt-2">{dict.home.rightlySubtitle}</p>
-        </div>
-
-        <div class="mt-10">
-          <img
-            src="/img/rightly-home.png"
-            class="rounded-xl shadow-md mx-auto max-w-full"
-            alt="Rightly screenshot"
-          />
-
-          <div class="max-w-2xl mx-auto text-center mt-8">
-            <h3 class="text-2xl font-semibold text-slate-800 mb-4">{dict.home.rightlyHeading}</h3>
-            <p class="text-slate-600 leading-relaxed text-lg mb-6">{dict.home.rightlyBody}</p>
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <a
-                href={dict.rightly.downloadUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex px-8 py-3 bg-slate-900 hover:bg-slate-800 text-white rounded-full font-semibold transition-all"
-              >
-                {dict.home.ctaPrimary}
-              </a>
-              <a
-                href={`${base}/rightly.html`}
-                class="inline-flex px-8 py-3 bg-white border border-gray-200 hover:border-blue-500 hover:text-blue-600 text-slate-700 rounded-full font-semibold transition-all"
-              >
-                {dict.home.learnMore}
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="py-20 border-b border-gray-100 bg-slate-50">
-      <div class="max-w-4xl mx-auto px-6 text-center">
-        <div class="flex flex-col items-center justify-center mb-6">
-          <div class="w-24 h-24 bg-gradient-to-br from-500 to-600 rounded-2xl shadow-lg mb-4 flex items-center justify-center text-white text-3xl font-bold">
             <img src="/img/devicemirror-logo.png" alt="DeviceMirror logo" />
           </div>
           <h2 class="text-3xl md:text-4xl font-bold text-slate-900">{dict.home.devicemirrorTitle}</h2>
@@ -424,7 +383,7 @@ const altDe = "https://fineusing.com/de/";
       </div>
     </section>
 
-    <section class="py-20 border-b border-gray-100 bg-slate-50/50">
+    <section class="py-20 border-b border-gray-100 bg-slate-50">
       <div class="max-w-4xl mx-auto px-6 text-center">
         <div class="flex flex-col items-center justify-center mb-6">
           <div class="w-24 h-24 bg-gradient-to-br from-500 to-600 rounded-2xl shadow-lg mb-4 flex items-center justify-center text-white text-3xl font-bold">
@@ -507,6 +466,47 @@ const altDe = "https://fineusing.com/de/";
       <div class="max-w-4xl mx-auto px-6 text-center">
         <div class="flex flex-col items-center justify-center mb-6">
           <div class="w-24 h-24 bg-gradient-to-br from-500 to-600 rounded-2xl shadow-lg mb-4 flex items-center justify-center text-white text-3xl font-bold">
+            <img src="/img/rightly-logo.png" alt="Rightly logo" />
+          </div>
+          <h2 class="text-3xl md:text-4xl font-bold text-slate-900">{dict.home.rightlyTitle}</h2>
+          <p class="text-lg text-slate-500 mt-2">{dict.home.rightlySubtitle}</p>
+        </div>
+
+        <div class="mt-10">
+          <img
+            src="/img/rightly-home.png"
+            class="rounded-xl shadow-md mx-auto max-w-full"
+            alt="Rightly screenshot"
+          />
+
+          <div class="max-w-2xl mx-auto text-center mt-8">
+            <h3 class="text-2xl font-semibold text-slate-800 mb-4">{dict.home.rightlyHeading}</h3>
+            <p class="text-slate-600 leading-relaxed text-lg mb-6">{dict.home.rightlyBody}</p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <a
+                href={dict.rightly.downloadUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex px-8 py-3 bg-slate-900 hover:bg-slate-800 text-white rounded-full font-semibold transition-all"
+              >
+                {dict.home.ctaPrimary}
+              </a>
+              <a
+                href={`${base}/rightly.html`}
+                class="inline-flex px-8 py-3 bg-white border border-gray-200 hover:border-blue-500 hover:text-blue-600 text-slate-700 rounded-full font-semibold transition-all"
+              >
+                {dict.home.learnMore}
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-20 border-b border-gray-100">
+      <div class="max-w-4xl mx-auto px-6 text-center">
+        <div class="flex flex-col items-center justify-center mb-6">
+          <div class="w-24 h-24 bg-gradient-to-br from-500 to-600 rounded-2xl shadow-lg mb-4 flex items-center justify-center text-white text-3xl font-bold">
             <img src="/img/apppad-logo.png" alt="AppPad logo" />
           </div>
           <h2 class="text-3xl md:text-4xl font-bold text-slate-900">{dict.home.apppadTitle}</h2>
@@ -538,7 +538,7 @@ const altDe = "https://fineusing.com/de/";
       </div>
     </section>
 
-    <section class="py-20 border-b border-gray-100">
+    <section class="py-20 border-b border-gray-100 bg-slate-50">
       <div class="max-w-4xl mx-auto px-6 text-center">
         <div class="flex flex-col items-center justify-center mb-6">
           <div class="w-24 h-24 bg-gradient-to-br from-500 to-600 rounded-2xl shadow-lg mb-4 flex items-center justify-center text-white text-3xl font-bold">

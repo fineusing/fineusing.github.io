@@ -7,7 +7,7 @@ export const tc = {
       contact: "聯絡我們",
       privacy: "隱私權政策",
       apppadTag: "macOS 26 啟動台替代方案",
-      devicemirrorTag: "iPhone 螢幕鏡像輸出到 Mac",
+      devicemirrorTag: "iOS & Android 投影與 Mac 反控",
       aconverterTag: "全能音訊格式轉換與鈴聲製作",
       rightlyTag: "macOS 原生右鍵選單增強工具",
       zipgoTag: "macOS Finder 原生右鍵解壓縮工具",
@@ -29,10 +29,10 @@ export const tc = {
       apppadBody:
         "AppPad 完美找回並大幅超越經典啟動台體驗。採用 Swift 原生開發，支援自訂網格行列與視窗/全螢幕雙模式，提供四指/五指觸控式軌跡板捏合喚出、右鍵深度解除安裝殘留快取、經典啟動台佈局一鍵無損還原，以及直接拖曳圖示到 Dock 欄。",
       devicemirrorTitle: "DeviceMirror",
-      devicemirrorSubtitle: "iPhone / iPad 螢幕與聲音高畫質超低延遲鏡像到 Mac",
-      devicemirrorHeading: "USB 4K / Wi-Fi 2.5K 雙模極速投影，多裝置並行與影音同步錄製",
+      devicemirrorSubtitle: "iOS & Android 雙平台高畫質投影 + Mac 鍵鼠反控手機",
+      devicemirrorHeading: "USB 4K / Wi-Fi 2.5K 雙模投影，Mac 鍵鼠直控安卓，藍牙模擬反控 iPhone",
       devicemirrorBody:
-        "支援免安裝 App 的原生 AirPlay 無線投影與 USB 極速有線直連。在 Mac 大螢幕上暢享 200+ 影音平台高畫質播放、分享 4K 60FPS 手遊實況，高傳真聆聽手機音樂，更支援將投影畫面一鍵錄製為 MP4/MOV/GIF 與多機並行鏡像。",
+        "同時支援 iPhone/iPad 與 Android 手機透過 USB 有線或 Wi-Fi 無線超清投影到 Mac（最高 4K 60FPS）。不僅能直接用 Mac 鍵盤滑鼠全權操控安卓裝置，還能透過藍牙將 macOS 模擬為標準鍵鼠免越獄反控 iOS 裝置，支援多機同螢幕對比、MP4/MOV/GIF 影音同步錄製。",
       aconverterTitle: "AConverter",
       aconverterSubtitle: "支援網易雲/QQ音樂格式轉換、全格式音視訊提取、8 執行緒極速並行，純本機運行，數秒轉換一首歌",
       aconverterHeading: "全格式音訊轉換、視訊提取音訊、視覺化鈴聲裁剪與 8 執行緒極速並行",
@@ -54,7 +54,7 @@ export const tc = {
       ntfssyncBody:
         "底層採用 FUSE-T 透過 NFS v4 通訊協定在使用者空間實現。插入 NTFS 外接硬碟秒級自動掛載讀寫，更支援將外接隨身碟/硬碟直接格式化為 NTFS。無需進入復原模式降級安全性，徹底告別核心擴充套件當機隱患。",
       ctaTitle: "立即體驗 Fineusing 應用程式",
-      ctaBody: "DeviceMirror 支援將您的 iPhone/iPad 螢幕投影到 Mac 電腦，在大螢幕上觀賞電影、暢玩遊戲、聆聽音樂和進行教學展示。",
+      ctaBody: "DeviceMirror 支援將 iPhone/iPad 與 Android 螢幕投影到 Mac，更支援用 Mac 鍵鼠反控安卓與藍牙模擬鍵鼠反控 iOS 裝置。",
       ctaPrimary: "立即下載",
       ctaSecondary: "瞭解詳情 →",
       learnMore: "瞭解詳情"
@@ -116,51 +116,75 @@ export const tc = {
     },
     devicemirror: {
       title: "DeviceMirror",
-      subtitle: "USB 有線與 Wi-Fi 雙模投影：將 iOS 裝置螢幕與聲音高畫質鏡像到 Mac，支援多裝置並行、4K 畫質與影音同步錄製",
+      subtitle: "全平台 USB / Wi-Fi 雙模投影（支援 iOS 與 Android）：超低延遲鏡像到 Mac，支援 Mac 鍵鼠反控安卓與藍牙模擬鍵鼠反控 iOS",
       cta: "免費下載",
       downloadUrl: "https://apps.apple.com/app/id1598771178",
       features: [
         {
-          title: "USB 直連與 Wi-Fi 雙模投影",
-          body: "支援原生 AirPlay 通訊協定無線鏡像，也支援透過 USB 連接線隨插即連。無需在 iPhone/iPad 上安裝任何 App，零設定秒級投影。"
+          title: "iOS & Android 全平台投影支援",
+          body: "一套軟體打通兩大陣營：iOS 支援原生 AirPlay 與 USB 有線鏡像（免裝 App）；Android 支援 USB 偵錯與無線偵錯極速投影到 Mac。"
         },
         {
-          title: "支援多台裝置同時鏡像",
-          body: "突破單裝置限制，支援多台 iPhone 與 iPad 同時鏡像到同一台 Mac 電腦。多機同螢幕監控、UI 跨裝置適配與多工對比得心應手。"
+          title: "Mac 鍵盤與滑鼠直控 Android 裝置",
+          body: "無需頻繁低頭拿起手機。直接在 Mac 投影視窗內用滑鼠點擊滑動、滾輪翻頁，並用電腦鍵盤高速打字回 LINE/訊息、觸發返回與主畫面按鍵。"
         },
         {
-          title: "USB 連接最高支援 4K 超高畫質解析度",
-          body: "透過 USB 連接線支援 720P、1080P、4K 逐級畫質輸出，穩定 60 FPS 滿幀傳輸，超低延遲，手遊實戰與大螢幕簡報絲滑流暢。"
+          title: "藍牙模擬鍵鼠跨螢幕反控 iOS",
+          body: "無需越獄！透過藍牙將 macOS 模擬為 iOS 外接藍牙滑鼠與鍵盤，內建「輔助觸控」開啟引導，讓你在同一套桌面鍵鼠下無縫操控 iPhone 與 iPad。"
+        },
+        {
+          title: "USB 有線直連最高 4K 60FPS",
+          body: "透過 USB 連接線直連支援 720P、1080P、4K 逐級超清輸出，穩定 60 FPS 滿幀傳輸與超低延遲，手遊實況與大螢幕簡報絲滑流暢。"
         },
         {
           title: "Wi-Fi 無線投影最高支援 2.5K",
-          body: "在同一區域網路下無線自由投影，最高支援 2.5K 超高畫質，擺脫線材束縛，隨時隨地開啟會議簡報與客廳大螢幕觀影。"
+          body: "在同一區域網路下無線自由投射 iPhone 與安卓螢幕，最高支援 2.5K 超高畫質，擺脫線材束縛，隨時隨地開啟會議簡報與客廳大螢幕觀影。"
+        },
+        {
+          title: "跨系統多台裝置同時並行鏡像",
+          body: "突破單裝置與單系統限制，支援多台 iPhone、iPad 與 Android 裝置同時鏡像到同一台 Mac，跨裝置 UI 適配對比與多工監控得心應手。"
         },
         {
           title: "投影錄製為 MP4 / MOV / GIF",
-          body: "一鍵錄製投影畫面與系統聲音，直接生成 MP4、MOV 格式高畫質影片或輕量 GIF 動態圖，輕鬆錄製線上課程教學、App 演示與遊戲高光時刻。"
+          body: "一鍵錄製投影畫面與系統聲音，直接生成 MP4、MOV 高畫質影片或輕量 GIF 動圖儲存在 Mac 上，不佔用手機寶貴儲存空間。"
         },
         {
           title: "即時擷取高畫質投影畫面（PNG / JPEG）",
-          body: "支援在投影過程中一鍵擷圖，儲存為高畫質 PNG 或高壓縮率 JPEG 格式，省去手機端按鍵截圖再傳輸到電腦的繁瑣步驟。"
+          body: "透過側邊懸浮工具列一鍵擷圖，儲存為無損 PNG 或高壓縮率 JPEG 格式，撰寫教學配圖或提報問題單一步到位，省去傳圖煩惱。"
         },
         {
           title: "支援 200+ 影音網站大螢幕投放",
-          body: "完美支援騰訊視頻、愛奇藝、優酷、Bilibili、YouTube 等 200+ 線上影音平台的電影與戲劇一鍵投影，在 Mac Retina 大螢幕暢享頂級影音。"
+          body: "支援 YouTube、愛奇藝、騰訊視頻、Bilibili 等 200+ 線上影音平台的電影與戲劇一鍵推送到 Mac Retina 大螢幕暢享。"
         },
         {
           title: "系統級聲音同步與揚聲器監聽",
-          body: "無損同步 iOS 裝置內部聲音至 Mac 播放，在電腦揚聲器上高傳真聆聽手機音樂與 Podcast，支援課程講解與遊戲原聲精準同步。"
+          body: "無損同步手機聲音至 Mac 播放，在電腦揚聲器上高傳真聆聽音樂、Podcast 與遊戲原聲，錄製線上課程實現影音嚴密同步。"
+        },
+        {
+          title: "側邊懸浮快捷列與視窗置頂",
+          body: "投影視窗自帶可折疊白色懸浮快捷列：一鍵視窗置頂防遮擋、安卓虛擬返回/主畫面鍵、帶計時的錄製開關、擷圖與靜音切換。"
+        },
+        {
+          title: "全本機直連，內建新手引導",
+          body: "音視訊串流與鍵鼠控制訊號僅透過本機 USB / 區域網路 / 藍牙傳輸，隱私安全不經過雲端；軟體內提供清晰引導，幾步完成偵錯授權或藍牙配對。"
         }
       ],
       showcase: [
         {
           title: "大螢幕線上高畫質影音與手遊實況分享",
-          body: "騰訊視頻、愛奇藝、YouTube 200+ 影音網站一鍵推播，iPhone 音視訊同步投影到 Mac 大螢幕，享受家庭劇院級視聽體驗；USB 4K 60FPS 滿血輸出傳輸手遊對戰，告別手機小螢幕低頭族。"
+          body: "YouTube、愛奇藝、騰訊視頻 200+ 影音網站一鍵推播，手機音視訊同步投影到 Mac 大螢幕；USB 4K 60FPS 滿血輸出手遊對戰，告別手機小螢幕低頭族。"
         },
         {
-          title: "線上課程錄製、App 互動簡報與多機同螢幕對比",
-          body: "無需在手機端錄螢幕後繁瑣 AirDrop 匯出。在 Mac 上直接錄製投影畫面為 MP4、MOV 或動態 GIF，即時擷取 PNG/JPEG 教學配圖，支援多台 iOS 裝置並行同螢幕對比，大幅提升教學與研發效率。"
+          title: "線上課程錄製、App 演示與 iOS/Android 多機同螢幕對比",
+          body: "無需在手機端錄螢幕後繁瑣匯出回電腦。在 Mac 上直接將投影錄製為 MP4、MOV 或動態 GIF，即時擷取 PNG/JPEG 配圖，更可讓 iPhone 與安卓同螢幕並排運行對比。"
+        },
+        {
+          title: "用 Mac 鍵盤滑鼠直接在電腦上全權反控 Android",
+          body: "工作寫程式或寫文件時不想頻繁拿手機？透過 USB 或無線偵錯開啟連線後，直接把滑鼠移進投影視窗就能點按滑動，用機械鍵盤飛速回覆 LINE、WeChat 或操作安卓測試實機，輸入流暢不打斷心流。"
+        },
+        {
+          title: "藍牙模擬 HID 滑鼠和鍵盤，跨螢幕反控 iPhone 與 iPad",
+          body: "蘋果官方「通用控制」不支援 iPhone 怎麼辦？DeviceMirror 可將 Mac 模擬為 iOS 的原生藍牙鍵盤與滑鼠（搭配軟體內建的輔助觸控指標引導），免越獄讓同一套桌面鍵鼠無縫操控你的 iPhone 和 iPad。"
         }
       ]
     },

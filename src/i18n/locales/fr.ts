@@ -7,7 +7,7 @@ export const fr = {
       contact: "Contact",
       privacy: "Confidentialité",
       apppadTag: "Alternative native au Launchpad pour macOS",
-      devicemirrorTag: "Recopie d'écran iPhone & iPad sur Mac",
+      devicemirrorTag: "Miroir iOS/Android & Contrôle Mac",
       aconverterTag: "Convertisseur audio & Créateur de sonneries",
       rightlyTag: "Boîte à outils clic droit Finder",
       zipgoTag: "Archiveur clic droit Finder",
@@ -29,10 +29,10 @@ export const fr = {
       apppadBody:
         "AppPad réinvente et sublime l'expérience visuelle classique du Launchpad sur macOS 26 Tahoe et versions ultérieures. Profitez de grilles personnalisables, de modes plein écran et fenêtré flottant, de la désinstallation en profondeur par clic droit et des gestes fluides de pincement sur trackpad.",
       devicemirrorTitle: "DeviceMirror",
-      devicemirrorSubtitle: "Recopie d'écran et streaming audio iOS vers Mac à latence ultra-faible",
-      devicemirrorHeading: "Mise en miroir double mode USB 4K & Wi-Fi 2,5K, synchronisation multi-appareils et enregistrement",
+      devicemirrorSubtitle: "Miroir d'écran iOS & Android + Contrôle clavier/souris depuis Mac",
+      devicemirrorHeading: "Miroir USB 4K & Wi-Fi 2,5K, contrôle direct Android et contrôle Bluetooth iOS",
       devicemirrorBody:
-        "DeviceMirror diffuse instantanément l'écran et le son de vos iPhone et iPad sur votre Mac via USB ou Wi-Fi (AirPlay). Aucune application requise sur iOS. Profitez de plus de 200 plateformes vidéo sur grand écran, de jeux mobiles en 4K 60 IPS sans décalage, de l'écoute sur les haut-parleurs du Mac et d'enregistrements directs en MP4, MOV ou GIF.",
+        "Diffusez vos écrans iPhone, iPad et Android sur Mac via USB ou Wi-Fi jusqu'en 4K 60 IPS. Pilotez vos appareils Android directement avec le clavier et la souris du Mac, ou émulez un clavier et une souris Bluetooth HID pour contrôler iOS sans jailbreak—avec enregistrement MP4/MOV/GIF et affichage multi-appareils.",
       aconverterTitle: "AConverter",
       aconverterSubtitle: "Convertisseur audio universel et créateur de sonneries pour Mac",
       aconverterHeading: "Convertissez tous les formats audio, extrayez le son des vidéos et coupez vos sonneries avec 8 threads",
@@ -55,7 +55,7 @@ export const fr = {
         "Conçu sur une architecture moderne en espace utilisateur FUSE-T via le protocole NFS v4. Branchez vos disques externes NTFS pour un accès immédiat en lecture et écriture, ou formatez n'importe quelle clé USB ou disque dur en NTFS directement sur votre Mac — sans désactiver SIP ni installer d'extensions de noyau à risque.",
       ctaTitle: "Adoptez les applications Fineusing dès aujourd'hui",
       ctaBody:
-        "DeviceMirror vous permet de recopier l'écran de vos appareils iOS sur grand écran Mac pour regarder des films, jouer à des jeux, écouter de la musique et réaliser des présentations professionnelles.",
+        "DeviceMirror vous permet de diffuser vos écrans iOS et Android sur Mac, de piloter Android au clavier et à la souris, et de contrôler votre iPhone/iPad via Bluetooth HID.",
       ctaPrimary: "Télécharger",
       ctaSecondary: "En savoir plus →",
       learnMore: "En savoir plus"
@@ -117,51 +117,75 @@ export const fr = {
     },
     devicemirror: {
       title: "DeviceMirror",
-      subtitle: "Recopie d'écran et streaming audio iOS vers Mac en double mode USB et Wi-Fi avec prise en charge multi-appareils, résolution 4K et enregistrement intégré",
+      subtitle: "Mise en miroir USB & Wi-Fi iOS et Android sur Mac — avec contrôle clavier/souris pour Android et émulation Bluetooth HID pour iOS",
       cta: "Téléchargement gratuit",
       downloadUrl: "https://apps.apple.com/app/id1598771178",
       features: [
         {
-          title: "Double mode miroir : USB filaire & Wi-Fi AirPlay",
-          body: "Prend en charge la recopie sans fil native AirPlay et la connexion directe par câble USB. Aucune application à installer sur votre iPhone ou iPad."
+          title: "Miroir double plateforme iOS & Android",
+          body: "Prend en charge aussi bien l'iPhone/iPad (AirPlay natif & USB sans appli) que les smartphones Android (débogage USB & Wi-Fi) sur un même poste Mac."
         },
         {
-          title: "Miroir simultané de plusieurs appareils",
-          body: "Dépassez la limite d'un seul appareil. Affichez plusieurs iPhone et iPad en même temps sur l'écran de votre Mac pour vos sessions de test ou de comparaison côte à côte."
+          title: "Contrôlez Android au clavier et à la souris du Mac",
+          body: "Cliquez, faites défiler, revenez à l'accueil et rédigez vos messages à pleine vitesse avec le clavier de votre Mac directement dans la fenêtre miroir Android."
         },
         {
-          title: "Connexion filaire USB jusqu'en 4K",
-          body: "Profitez de résolutions 720P, 1080P et 4K via câble USB avec un affichage fluide à 60 IPS et une latence quasi nulle, idéal pour le gaming et les démonstrations professionnelles."
+          title: "Clavier et souris Bluetooth HID pour iOS",
+          body: "Transformez macOS en souris et clavier Bluetooth sans fil pour piloter votre iPhone ou iPad sans jailbreak, avec guide intégré d'activation d'AssistiveTouch."
+        },
+        {
+          title: "Connexion filaire USB jusqu'en 4K 60 IPS",
+          body: "Profitez de résolutions 720P, 1080P et 4K ultra-nettes via câble USB à 60 images par seconde avec une latence quasi nulle pour vos jeux et présentations."
         },
         {
           title: "Mise en miroir sans fil Wi-Fi jusqu'en 2,5K",
-          body: "Diffusez sans fil sur votre réseau local jusqu'en résolution 2,5K. Tout le confort du sans-fil pour vos réunions, vos cours ou vos moments de détente au salon."
+          body: "Diffusez vos écrans iOS et Android sans câble sur votre réseau local jusqu'en 2,5K. Idéal pour les réunions, les cours ou le divertissement au salon."
         },
         {
-          title: "Enregistrement de l'écran en MP4, MOV et GIF",
-          body: "Capturez l'écran et le flux audio système directement au format vidéo MP4, MOV ou en animation GIF sans encombrer la mémoire de votre téléphone."
+          title: "Multi-appareils simultané multi-OS",
+          body: "Affichez plusieurs iPhone, iPad et téléphones Android côte à côte sur votre écran Mac—l'outil rêvé pour le QA multiplateforme et le suivi multi-téléphones."
         },
         {
-          title: "Captures d'écran instantanées (PNG et JPEG)",
-          body: "Prenez des instantanés haute résolution en un seul clic sur Mac, au format PNG sans perte ou JPEG léger selon vos besoins de partage."
+          title: "Enregistrement d'écran et son en MP4, MOV & GIF",
+          body: "Enregistrez vos sessions iOS ou Android directement sur votre Mac au format MP4, MOV ou GIF animé sans saturer la mémoire de votre téléphone."
+        },
+        {
+          title: "Captures d'écran instantanées (PNG & JPEG)",
+          body: "Capturez des clichés haute définition en un clic depuis la barre d'outils flottante en format PNG sans perte ou JPEG léger."
         },
         {
           title: "Diffusion depuis plus de 200 plateformes vidéo",
-          body: "Diffusez facilement vos films, séries et directs depuis YouTube et plus de 200 sites de streaming vidéo directement vers l'écran de votre Mac."
+          body: "Diffusez facilement films, séries et lives depuis YouTube, Twitch et plus de 200 plateformes de streaming directement sur l'écran Retina du Mac."
         },
         {
-          title: "Synchronisation audio sans perte & écoute sur haut-parleurs",
-          body: "Transmettez l'audio système de vos appareils iOS vers les haut-parleurs de votre Mac. Écoutez votre musique, vos podcasts et le son de vos vidéos avec une pureté acoustique remarquable."
+          title: "Synchronisation audio sans perte sur Mac",
+          body: "Transférez l'audio système de votre mobile vers les haut-parleurs de votre Mac avec une clarté cristalline et une synchronisation parfaite."
+        },
+        {
+          title: "Barre flottante latérale & Fenêtre toujours visible",
+          body: "Chaque fenêtre miroir intègre une barre rétractable pratique : épinglage au premier plan, boutons Android Retour/Accueil, enregistreur, capture et mode muet."
+        },
+        {
+          title: "Liaison locale privée & configuration guidée",
+          body: "Tous les flux vidéo et commandes clavier/souris transitent exclusivement en local via USB, Wi-Fi ou Bluetooth, avec des guides visuels intégrés pas à pas."
         }
       ],
       showcase: [
         {
-          title: "Films, musique et jeux vidéo sur grand écran",
-          body: "Diffusez vos vidéos HD depuis YouTube et plus de 200 sites sur l'écran Retina de votre Mac. Jouez à vos jeux mobiles favoris en 4K 60 IPS sans latence et appréciez vos morceaux de musique sur vos enceintes."
+          title: "Films, musique et jeux vidéo sur grand écran (iOS & Android)",
+          body: "Diffusez vos vidéos HD depuis YouTube et plus de 200 sites sur votre Mac. Jouez à vos jeux mobiles iOS et Android en 4K 60 IPS via USB sans latence et écoutez le son sur vos enceintes."
         },
         {
-          title: "Formations en ligne, démonstrations d'apps et tests QA",
-          body: "Enregistrez vos tutoriels iOS en MP4, MOV ou GIF avec captures instantanées. Connectez plusieurs appareils de test simultanément pour un contrôle qualité efficace sur un seul écran."
+          title: "Formations, enregistrements & comparaison multi-appareils",
+          body: "Enregistrez vos démos iPhone, iPad ou Android directement en MP4, MOV ou GIF avec captures instantanées. Comparez iOS et Android côte à côte sur le même écran Mac."
+        },
+        {
+          title: "Contrôle intégral d'Android depuis le clavier et la souris du Mac",
+          body: "Ne lâchez plus votre souris pour saisir votre téléphone Android. Répondez à vos messages WhatsApp ou Slack au clavier mécanique, faites défiler vos flux à la molette et réalisez des démos sur matériel réel."
+        },
+        {
+          title: "Émulation clavier/souris Bluetooth pour contrôler iPhone et iPad",
+          body: "La Commande universelle d'Apple exclut l'iPhone—DeviceMirror comble ce vide. Jumelez votre Mac en tant que périphérique Bluetooth HID pour piloter le curseur et la saisie sur iOS sans jailbreak."
         }
       ]
     },

@@ -7,7 +7,7 @@ export const ja = {
     "contact": "お問い合わせ",
     "privacy": "プライバシーポリシー",
     "apppadTag": "macOS 26 対応 Launchpad 代替アプリ",
-    "devicemirrorTag": "iPhone 画面を Mac に高画質ミラーリング",
+    "devicemirrorTag": "iOS・Android 画面ミラーリング＆Mac操作",
     "aconverterTag": "万能オーディオコンバーター＆着信音作成",
     "rightlyTag": "Finder 右クリック拡張ツール",
     "zipgoTag": "Finder 右クリック解凍・圧縮ツール",
@@ -28,9 +28,9 @@ export const ja = {
     "apppadHeading": "ネイティブ Swift の爆速レスポンスでアプリを整理・起動・完全アンインストール",
     "apppadBody": "AppPad は、macOS 26 以降でクラシックな視覚的 Launchpad 体験を復元し、大幅に進化させます。自由なグリッド行・列とアイコンサイズ設定、フルスクリーン／ウィンドウの 2 つの表示モード、右クリックからの関連ファイル完全アンインストール、直感的なトラックパッドのピンチ操作に対応。",
     "devicemirrorTitle": "DeviceMirror",
-    "devicemirrorSubtitle": "iPhone / iPad 画面と音声を Mac に超低遅延ミラーリング",
-    "devicemirrorHeading": "USB 4K / Wi-Fi 2.5K 双モード投映、複数台同時ミラーリング＆高画質録画",
-    "devicemirrorBody": "iOS側にアプリ不要のAirPlayワイヤレス＆USB有線直結に対応。200以上の動画配信サイトの大画面再生、遅延ゼロの4K 60FPSゲーム実況、Macスピーカーでの音楽再生、MP4/MOV/GIFへの直接録画を快適に実現します。",
+    "devicemirrorSubtitle": "iOS / Android 両対応の高画質画面ミラーリング＆Macからの逆操作",
+    "devicemirrorHeading": "USB 4K / Wi-Fi 2.5K 双モード投映、Mac からの Android 操作・Bluetooth iOS 遠隔操作",
+    "devicemirrorBody": "iPhone / iPad に加え Android スマホの画面も USB・Wi-Fi 経由で Mac に超低遅延（最大 4K 60FPS）でミラーリング。Mac のキーボード・マウスで Android を直接操作できるほか、macOS を Bluetooth キーボード＆マウスとして認識させ、脱獄不要で iOS デバイスを遠隔操作可能。複数台同時表示や MP4/MOV/GIF 録画にも対応。",
     "aconverterTitle": "AConverter",
     "aconverterSubtitle": "主要音楽配信フォーマット変換、全形式の動画から音声抽出、8スレッド高速並行処理、完全ローカル変換でプライバシー保護",
     "aconverterHeading": "あらゆる音楽・動画から音声を抽出、波形トリミングで着信音作成、8スレッド爆速バッチ変換",
@@ -110,52 +110,76 @@ export const ja = {
   },
   "devicemirror": {
     "title": "DeviceMirror",
-    "subtitle": "USB有線＆Wi-Fi両対応：iOSの画面と音声をMacに超低遅延ミラーリング。複数台同時表示、4K高画質、MP4/GIF録画に対応",
+    "subtitle": "iOS・Android 両対応 USB / Wi-Fi ミラーリング＆Mac キーボード・マウス逆操作ワークステーション（Android 直接操作・iOS Bluetooth HID 制御対応）",
     "cta": "Mac App Store でダウンロード",
     "downloadUrl": "https://apps.apple.com/app/id1598771178",
     "featuresTitle": "主な機能",
     "features": [
       {
-        "title": "USB有線＆Wi-Fiワイヤレス両対応",
-        "body": "標準AirPlayプロトコルによるワイヤレス投映と、USBケーブル直結の2モードをサポート。iPhone/iPad側にアプリをインストールする必要は一切ありません。"
+        "title": "iOS & Android 両プラットフォーム対応",
+        "body": "iPhone / iPad（標準 AirPlay・USB 接続でアプリ不要）と Android（USB デバッグ・ワイヤレスデバッグ接続）の両方を 1 つの Mac 画面へシームレスに投映できます。"
       },
       {
-        "title": "複数デバイスの同時画面ミラーリング",
-        "body": "1台のMacに複数のiPhoneやiPadを同時に画面ミラーリング可能。アプリの画面サイズ検証、UI比較、マルチタスク監視が1画面で完結します。"
+        "title": "Mac のキーボード＆マウスで Android を直接操作",
+        "body": "作業中にスマホを持ち上げる必要はありません。ミラーリングウィンドウ上でクリック・スクロール・戻る／ホーム操作・Mac キーボードによる高速日本語入力を完結できます。"
       },
       {
-        "title": "USB接続で最大4Kの超高解像度出力",
-        "body": "有線ケーブル接続時は720P、1080P、最大4K解像度に対応。安定した60 FPS満タスク表示と極小遅延により、音ゲーやアクションゲームも快適にプレイ可能。"
+        "title": "Bluetooth HID 仮想キー・マウスで iOS を遠隔操作",
+        "body": "脱獄不要！Mac を iOS 用の外付け Bluetooth キーボード＆マウスとして接続。アプリ内の AssistiveTouch ガイドに従うだけで、iPhone / iPad をデスクトップのマウスとキーボードから操れます。"
       },
       {
-        "title": "Wi-Fi接続で最大2.5Kのワイヤレス投映",
-        "body": "同一Wi-Fi環境下で最大2.5Kの高精細ワイヤレスミラーリングに対応。配線の煩わしさを解消し、会議室でのプレゼンやリビングでの鑑賞に最適です。"
+        "title": "USB 有線直結で最大 4K 60FPS 出力",
+        "body": "USB ケーブル接続時は 720P、1080P、最大 4K 解像度＆安定した 60 FPS を実現。音ゲーやアクションゲーム、リアルタイム開発デモも超低遅延で滑らかに表示します。"
       },
       {
-        "title": "MP4・MOV・GIF形式での画面録画",
-        "body": "投映画面と内部音声をワンクリックで直接Mac上に録画・保存。MP4、MOVのほか、ブログやREADMEに最適な軽量GIFアニメーション出力も可能です。"
+        "title": "Wi-Fi 接続で最大 2.5K ワイヤレス投映",
+        "body": "同一 Wi-Fi ネットワーク下で最大 2.5K の高精細ワイヤレスミラーリングに対応。ケーブルの煩わしさから解放され、会議プレゼンやリビング視聴に最適です。"
+      },
+      {
+        "title": "OS の枠を超えた複数台同時ミラーリング",
+        "body": "1 台の Mac に iPhone、iPad、Android 端末を複数台並べて同時表示可能。2 台持ちの通知監視やクロスプラットフォームアプリの UI 比較検証が圧倒的に効率化します。"
+      },
+      {
+        "title": "MP4・MOV・GIF 形式での画面録画",
+        "body": "投映画面とシステム音声をワンクリックで Mac に直接録画。MP4 / MOV 動画やブログ・ドキュメント向けの軽量 GIF アニメーションをスマホの容量を消費せず保存できます。"
       },
       {
         "title": "リアルタイム高画質スクリーンショット（PNG/JPEG）",
-        "body": "投映中の画面をワンタッチで即座に静止画キャプチャ。用途に合わせて可逆圧縮のPNGおよび軽量JPEG形式でMacのデスクトップに直接保存できます。"
+        "body": "ウィンドウ右側のフローティングツールバーからワンタッチ静止画キャプチャ。高精細な PNG または軽量 JPEG で Mac デスクトップへ即座に保存します。"
       },
       {
-        "title": "YouTubeなど200以上の動画配信サイトからの大画面キャスト",
-        "body": "YouTube、Tencent、iQiyiなど200種類以上の主要動画プラットフォームからの大画面キャストに対応。スマホの映像をMacのRetinaディスプレイで楽しめます。"
+        "title": "200以上の動画配信サイトからの大画面キャスト",
+        "body": "YouTube や主要な配信プラットフォームの映画・ライブ配信を、Mac の大画面 Retina ディスプレイへダイレクトにキャストできます。"
       },
       {
-        "title": "システム音声の同期とMacスピーカー再生",
-        "body": "iOS端末の音声を劣化なくMacへ転送。追加ドライバ不要でMacの外部スピーカーからスマホの音楽やポッドキャストを高音質で再生できます。"
+        "title": "システム音声の同期と Mac スピーカー再生",
+        "body": "モバイル端末の内部音声を遅延なく Mac へ転送。音楽やポッドキャスト、動画講義の音声を Mac の高音質スピーカーでクリアに再生・録音できます。"
+      },
+      {
+        "title": "便利なフローティングツールバー＆最前面ピン留め",
+        "body": "各ウィンドウ右側に折りたたみ可能なツールバーを搭載。最前面固定（ピン留め）、Android の戻る／ホーム操作、タイマー付き録画、スクショ、ミュートを素早く実行できます。"
+      },
+      {
+        "title": "完全ローカル通信＆わかりやすい初期設定ガイド",
+        "body": "映像と入力データはローカルの USB / LAN / Bluetooth 経由のみでやり取りされ外部サーバーへは一切送信されません。デバッグ設定や Bluetooth ペアリングも内蔵ガイドで簡単です。"
       }
     ],
     "showcase": [
       {
-        "title": "迫力の大画面で4K動画視聴・ゲーム実況・音楽鑑賞",
-        "body": "YouTubeなど200以上の配信サイトの映画やドラマをMacの大画面に瞬時にキャスト。USB 4K 60FPS接続でスマホゲームの遅延ゼロプレイや、Macスピーカーでの高音質再生を満喫できます。"
+        "title": "大画面での 4K 動画視聴・ゲーム実況・音楽鑑賞",
+        "body": "YouTube など 200 以上の配信サイトの映像を Mac の大画面へ瞬時にキャスト。USB 4K 60FPS 接続により iPhone も Android も遅延ゼロでゲームプレイを配信・鑑賞できます。"
       },
       {
-        "title": "オンライン講座録画、App操作チュートリアル、複数機テスト",
-        "body": "iPhone側での録画やAirDrop転送の手間をゼロに。Mac上で直接MP4/MOV/GIFへ録画し、PNG/JPEGで瞬時に作図。複数台のiOS端末を並べて同時に動作確認できるため、開発・検証効率が大幅に向上します。"
+        "title": "オンライン講座録画＆iOS・Android 並列実機比較",
+        "body": "スマホ側で録画して AirDrop やケーブルで転送する手間をカット。Mac 上で直接 MP4/MOV/GIF 録画と PNG 截図を行い、iPhone と Android の実機画面を並べて同時テストできます。"
+      },
+      {
+        "title": "Mac のキーボードとマウスで Android スマホを自由自在に操作",
+        "body": "デスクで仕事中に通知が来るたびスマホに手を伸ばすのは非効率。USB またはワイヤレスデバッグで接続すれば、Mac のマウスとメカニカルキーボードでチャット返信や検証操作を快適に実行できます。"
+      },
+      {
+        "title": "Bluetooth 経由で macOS を iOS のマウス＆キーボードとして使う",
+        "body": "Apple 純正の「ユニバーサルコントロール」が非対応な iPhone も、DeviceMirror なら解決。Mac を Bluetooth HID デバイスとしてペアリングすることで、普段使いのマウスとキーボードで iOS をシームレスに操れます。"
       }
     ]
   },

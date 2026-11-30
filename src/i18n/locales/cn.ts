@@ -7,7 +7,7 @@ export const cn = {
       contact: "联系我们",
       privacy: "隐私政策",
       apppadTag: "macOS 26启动台替代品",
-      devicemirrorTag: "iPhone屏幕镜像到Mac",
+      devicemirrorTag: "iOS & Android 投屏与 Mac 反控",
       aconverterTag: "全能音频格式转换与铃声制作",
       rightlyTag: "macOS 原生右键增强工具",
       zipgoTag: "macOS Finder 原生右键解压缩工具",
@@ -29,10 +29,10 @@ export const cn = {
       apppadBody:
         "AppPad 完美找回并大幅超越经典启动台体验。基于 Swift 原生开发，支持自定义网格行列与窗口/全屏双模式，提供四指/五指触控板捏合唤出、右键深度卸载残留缓存、老启动台布局一键无损还原，以及直接拖拽图标到 Dock 栏。",
       devicemirrorTitle: "DeviceMirror",
-      devicemirrorSubtitle: "iPhone/iPad 屏幕与声音超清镜像到 Mac",
-      devicemirrorHeading: "USB 4K / Wi-Fi 2.5K 双模极速投屏，多设备并发与音画同录",
+      devicemirrorSubtitle: "iOS & Android 双平台高清投屏 + Mac 键鼠反控手机",
+      devicemirrorHeading: "USB 4K / Wi-Fi 2.5K 双模投屏，Mac 键鼠直控安卓，蓝牙模拟反控 iPhone",
       devicemirrorBody:
-        "支持免装 App 的原生 AirPlay 无线投屏与 USB 极速有线直连。在 Mac 大屏上畅享 200+ 平台高清影视、分享 4K 60FPS 手游实况，高保真聆听手机音乐，更支持将投屏一键录制为 MP4/MOV/GIF 与多机并发镜像。",
+        "同时支持 iPhone/iPad 与 Android 手机通过 USB 有线或 Wi-Fi 无线超清投屏到 Mac（最高 4K 60FPS）。不仅能直接用 Mac 键盘鼠标全权操控安卓设备，还能通过蓝牙将 macOS 模拟为标准键鼠免越狱反控 iOS 设备，支持多机同屏对比、MP4/MOV/GIF 音画同步录制。",
       aconverterTitle: "AConverter",
       aconverterSubtitle: "支持网易云/QQ音乐格式转换、全格式音视频提取、8 线程极速并发，纯本地运行，数秒转换一首歌",
       aconverterHeading: "全格式音频转换、视频提取音频、可视化铃声裁剪与 8 线程极速并发",
@@ -54,7 +54,7 @@ export const cn = {
       ntfssyncBody:
         "底层采用 FUSE-T 通过 NFS v4 协议在用户空间实现。插入 NTFS 移动硬盘秒级自动挂载读写，更支持将外置 U 盘/硬盘直接格式化为 NTFS。无需进入恢复模式降级安全，彻底告别内核扩展崩溃隐患。",
       ctaTitle: "立即体验 Fineusing 应用",
-      ctaBody: "DeviceMirror支持将您的iPhone/iPad屏幕投射到macOS电脑，在大屏幕上观看电影、玩游戏、听音乐和演示展示。",
+      ctaBody: "DeviceMirror 支持将 iPhone/iPad 与 Android 屏幕投射到 Mac，更支持用 Mac 键鼠反控安卓与蓝牙模拟键鼠反控 iOS 设备。",
       ctaPrimary: "立即下载",
       ctaSecondary: "了解更多 →",
       learnMore: "了解更多"
@@ -116,51 +116,75 @@ export const cn = {
     },
     devicemirror: {
       title: "DeviceMirror",
-      subtitle: "USB有线与Wi-Fi双模投屏：将iOS设备屏幕与声音超清镜像到Mac，支持多设备并发、4K画质与音画同录",
+      subtitle: "全平台 USB / Wi-Fi 双模投屏（支持 iOS 与 Android）：超低延迟镜像到 Mac，支持 Mac 键鼠反控安卓与蓝牙模拟键鼠反控 iOS",
       cta: "免费下载",
       downloadUrl: "https://apps.apple.com/app/id1598771178",
       features: [
         {
-          title: "USB直连与Wi-Fi双模投屏",
-          body: "支持原生AirPlay协议无线镜像，也支持通过USB数据线即插即连。无需在iPhone/iPad上安装任何App，零配置秒级投屏。"
+          title: "iOS & Android 全平台投屏支持",
+          body: "一套软件打通两大阵营：iOS 支持原生 AirPlay 与 USB 有线镜像（免装 App）；Android 支持 USB 调试与无线调试极速投屏到 Mac。"
         },
         {
-          title: "支持多台设备同时镜像",
-          body: "突破单设备限制，支持多台iPhone与iPad同时镜像到同一台Mac电脑。多机同屏监控、UI跨端适配与多任务对比得心应手。"
+          title: "Mac 键盘与鼠标直控 Android 设备",
+          body: "无需频繁低头拿起手机。直接在 Mac 投屏窗口内用鼠标点击滑动、滚轮翻页，并用电脑键盘高速打字回微信/钉钉、触发返回与桌面按键。"
         },
         {
-          title: "USB连接最高支持 4K 超清分辨率",
-          body: "通过USB线缆连接支持 720P、1080P、4K 逐级画质输出，稳定 60 FPS 满帧传输，极低延迟，手游实战与大屏演示丝滑流畅。"
+          title: "蓝牙模拟键鼠跨屏反控 iOS",
+          body: "无需越狱！通过蓝牙将 macOS 模拟为 iOS 外接蓝牙鼠标与键盘，内置「辅助触控」开启引导，让你在同一套桌面键鼠下无缝操控 iPhone 与 iPad。"
+        },
+        {
+          title: "USB 有线直连最高 4K 60FPS",
+          body: "通过 USB 数据线直连支持 720P、1080P、4K 逐级超清输出，稳定 60 FPS 满帧传输与超低延迟，手游实况与大屏演示丝滑流畅。"
         },
         {
           title: "Wi-Fi 无线投屏最高支持 2.5K",
-          body: "在同一局域网下无线自由投射，最高支持 2.5K 超清画质，摆脱线缆束缚，随时随地开启会议演示与客厅大屏观影。"
+          body: "在同一局域网下无线自由投射 iPhone 与安卓屏幕，最高支持 2.5K 超清画质，摆脱线缆束缚，随时随地开启会议演示与客厅大屏观影。"
+        },
+        {
+          title: "跨系统多台设备同时并发镜像",
+          body: "突破单设备与单系统限制，支持多台 iPhone、iPad 与 Android 设备同时镜像到同一台 Mac，跨端 UI 适配对比与多任务监控得心应手。"
         },
         {
           title: "投屏录制为 MP4 / MOV / GIF",
-          body: "一键录制投屏画面与系统声音，直接生成 MP4、MOV 格式高清视频或轻量 GIF 动图，轻松录制网课教学、App演示与游戏高光。"
+          body: "一键录制投屏画面与系统声音，直接生成 MP4、MOV 高清视频或轻量 GIF 动图保存在 Mac 上，不占用手机宝贵存储空间。"
         },
         {
           title: "实时截取高清投屏画面（PNG / JPEG）",
-          body: "支持在投屏过程中一键截图，保存为高画质 PNG 或高压缩率 JPEG 格式，省去手机端按键截图再传输到电脑的繁琐步骤。"
+          body: "通过侧边悬浮栏一键截图，保存为无损 PNG 或高压缩率 JPEG 格式，写教程配图或提 Bug 单一步到位，省去传图烦恼。"
         },
         {
           title: "支持 200+ 视频网站大屏投射",
-          body: "完美支持腾讯视频、爱奇艺、优酷、Bilibili、YouTube 等 200+ 在线视频平台的电影与剧集一键投屏，在 Mac 视网膜大屏畅享影音。"
+          body: "支持腾讯视频、爱奇艺、优酷、Bilibili、YouTube 等 200+ 在线视频平台的电影与剧集一键推送到 Mac Retina 大屏畅享。"
         },
         {
           title: "系统级声音同步与扬声器监听",
-          body: "无损同步 iOS 设备内部声音至 Mac 播放，在电脑扬声器上高保真聆听手机音乐与播客，支持课程讲解与游戏原声精准同步。"
+          body: "无损同步手机声音至 Mac 播放，在电脑扬声器上高保真聆听音乐、播客与游戏原声，录制网课实现音画严密同步。"
+        },
+        {
+          title: "侧边悬浮快捷栏与窗口置顶",
+          body: "投屏窗口自带可折叠白边快捷栏：一键窗口置顶防遮挡、安卓虚拟返回/主页键、带计时的录制开关、截图与静音切换。"
+        },
+        {
+          title: "全本地直连，内置新手引导",
+          body: "音视频流与键鼠控制信号仅通过本地 USB / 局域网 / 蓝牙传输，隐私安全不经过云端；软件内提供清晰引导，几步完成调试授权或蓝牙配对。"
         }
       ],
       showcase: [
         {
           title: "大屏在线高清影音与手游实况分享",
-          body: "腾讯视频、爱奇艺、YouTube 200+ 视频网站一键推送，iPhone 音视频同步投射到 Mac 大屏，享受家庭影院级视听体验；USB 4K 60FPS 满血输出手游对战，告别手机小屏低头族。"
+          body: "腾讯视频、爱奇艺、YouTube 200+ 视频网站一键推送，手机音视频同步投射到 Mac 大屏；USB 4K 60FPS 满血输出手游对战，告别手机小屏低头族。"
         },
         {
-          title: "网课录制、App交互演示与多机同屏对比",
-          body: "无需在手机端录屏后繁琐 AirDrop 导出。在 Mac 上直接录制投屏画面为 MP4、MOV 或动态 GIF，实时截取 PNG/JPEG 教程配图，支持多台 iOS 设备并发同屏对比，大幅提升教学与研发效率。"
+          title: "网课录制、App 演示与 iOS/Android 多机同屏对比",
+          body: "无需在手机端录屏后繁琐导回电脑。在 Mac 上直接将投屏录制为 MP4、MOV 或动态 GIF，实时截取 PNG/JPEG 配图，更可让 iPhone 与安卓同屏并排运行对比。"
+        },
+        {
+          title: "用 Mac 键盘鼠标直接在电脑上全权反控 Android",
+          body: "工作写代码或写文档时不想频繁拿手机？通过 USB 或无线调试开启连接后，直接把鼠标移进投屏窗就能点按滑动，用机械键盘飞速回复微信、飞书或操作安卓测试真机，输入流畅不打断心流。"
+        },
+        {
+          title: "蓝牙模拟 HID 鼠标和键盘，跨屏反控 iPhone 与 iPad",
+          body: "苹果官方「通用控制」不支持 iPhone 怎么办？DeviceMirror 可将 Mac 模拟为 iOS 的原生蓝牙键盘与鼠标（配合软件内置的辅助触控指针引导），免越狱让同一套桌面键鼠无缝操控你的 iPhone 和 iPad。"
         }
       ]
     },

@@ -76,15 +76,6 @@ const deHref = `/de${cleanPage}`;
             <div class="bg-white divide-y divide-gray-100 rounded-xl shadow-xl border border-gray-100 overflow-hidden">
               <ul class="text-sm text-gray-700">
                 <li>
-                  <a href={rightlyHref} class="flex items-center px-4 py-3 hover:bg-gray-50 transition-colors">
-                    <img src="/img/rightly-logo.png" onerror="this.onerror=null; this.src='/img/apppad-logo.png';" class="w-10 h-10 mr-3" alt="Rightly logo" />
-                    <div>
-                      <div class="font-semibold text-gray-900">Rightly</div>
-                      <div class="text-xs text-gray-500">{dict.nav.rightlyTag}</div>
-                    </div>
-                  </a>
-                </li>
-                <li>
                   <a href={devicemirrorHref} class="flex items-center px-4 py-3 hover:bg-gray-50 transition-colors">
                     <img src="/img/devicemirror-logo.png" class="w-10 h-10 mr-3" alt="DeviceMirror logo" />
                     <div>
@@ -108,6 +99,15 @@ const deHref = `/de${cleanPage}`;
                     <div>
                       <div class="font-semibold text-gray-900">NTFSSync</div>
                       <div class="text-xs text-gray-500">{dict.nav.ntfssyncTag}</div>
+                    </div>
+                  </a>
+                </li>
+                <li>
+                  <a href={rightlyHref} class="flex items-center px-4 py-3 hover:bg-gray-50 transition-colors">
+                    <img src="/img/rightly-logo.png" onerror="this.onerror=null; this.src='/img/apppad-logo.png';" class="w-10 h-10 mr-3" alt="Rightly logo" />
+                    <div>
+                      <div class="font-semibold text-gray-900">Rightly</div>
+                      <div class="text-xs text-gray-500">{dict.nav.rightlyTag}</div>
                     </div>
                   </a>
                 </li>

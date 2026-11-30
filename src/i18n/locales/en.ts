@@ -7,7 +7,7 @@ export const en = {
       contact: "Contact Us",
       privacy: "Privacy Policy",
       apppadTag: "Alternatives to macOS 26 Launchpad",
-      devicemirrorTag: "iPhone Screen Mirroring To Mac",
+      devicemirrorTag: "iOS & Android Mirroring + Mac Control",
       aconverterTag: "All-in-One Audio Converter & Ringtone Maker",
       rightlyTag: "Finder Right-Click Toolkit",
       zipgoTag: "Finder Right-Click Archiver",
@@ -29,10 +29,10 @@ export const en = {
       apppadBody:
         "AppPad restores and supercharges the classic visual Launchpad experience on macOS 26 Tahoe and beyond. Featuring customizable grid densities, full-screen and floating window modes, right-click deep uninstallation, and seamless trackpad pinch gestures.",
       devicemirrorTitle: "DeviceMirror",
-      devicemirrorSubtitle: "Ultra-Low Latency iOS Screen & Audio Mirroring to Mac",
-      devicemirrorHeading: "USB 4K & Wi-Fi 2.5K dual-mode mirroring, multi-device sync & recording",
+      devicemirrorSubtitle: "iOS & Android Screen Mirroring + Mac Keyboard & Mouse Control",
+      devicemirrorHeading: "USB 4K & Wi-Fi 2.5K Dual-Mode Mirroring, Android Direct Control & iOS Bluetooth Control",
       devicemirrorBody:
-        "DeviceMirror seamlessly mirrors your iPhone and iPad screen and audio to Mac via USB or Wi-Fi (AirPlay). Zero app required on iOS. Enjoy 200+ video sites on the big screen, 4K 60FPS zero-lag mobile gaming, speaker audio listening, and recording to MP4, MOV, or GIF.",
+        "Mirror both iPhone/iPad and Android screens to your Mac via USB or Wi-Fi at up to 4K 60FPS. Take full control of Android devices directly with your Mac keyboard and mouse, or emulate a Bluetooth HID keyboard & mouse from macOS to control your iOS devices without jailbreaking—complete with MP4/MOV/GIF recording and multi-device sync.",
       aconverterTitle: "AConverter",
       aconverterSubtitle: "Universal Audio Converter & Ringtone Maker for Mac",
       aconverterHeading: "Convert any audio format, extract audio from videos, and cut ringtones with 8-thread speed",
@@ -55,7 +55,7 @@ export const en = {
         "Built on a modern FUSE-T userspace architecture using NFS v4. Plug in external NTFS drives for instant read-write access, or format any USB flash drive or portable hard drive to NTFS directly on your Mac — without disabling SIP or installing risky kernel extensions.",
       ctaTitle: "Start using Fineusing apps today",
       ctaBody:
-        "DeviceMirror supports casting your iPhone/iPad screen to your macOS computer for watching movies, playing games, listening to music, and demo presentations on a larger screen.",
+        "DeviceMirror lets you mirror iOS & Android screens to your Mac, control Android with your Mac keyboard and mouse, and control iPhone/iPad via Bluetooth HID—all from one desktop.",
       ctaPrimary: "Download",
       ctaSecondary: "Learn more →",
       learnMore: "Learn more"
@@ -117,51 +117,75 @@ export const en = {
     },
     devicemirror: {
       title: "DeviceMirror",
-      subtitle: "Dual-mode USB & Wi-Fi iOS screen and audio mirroring for Mac with multi-device support, 4K resolution, and recording",
+      subtitle: "Cross-platform iOS & Android USB/Wi-Fi screen mirroring for Mac—plus Mac keyboard & mouse control for Android and Bluetooth HID control for iOS",
       cta: "Free Download",
       downloadUrl: "https://apps.apple.com/app/id1598771178",
       features: [
         {
-          title: "Dual-Mode USB & Wi-Fi AirPlay Mirroring",
-          body: "Supports native AirPlay wireless mirroring and direct USB cable connection. Zero app installation required on your iPhone/iPad."
+          title: "iOS & Android Dual-Platform Mirroring",
+          body: "Supports both iPhone/iPad (native AirPlay & USB) and Android devices (USB Debugging & Wi-Fi Wireless Debugging) on one unified macOS workstation."
         },
         {
-          title: "Simultaneous Multi-Device Mirroring",
-          body: "Break free from single-device limits. Mirror multiple iPhones and iPads to a single Mac display at the same time for testing and side-by-side comparison."
+          title: "Control Android with Mac Keyboard & Mouse",
+          body: "Click, scroll, drag, navigate Back/Home, and type fast on your Mac keyboard directly inside the mirrored Android window—no more picking up your phone at your desk."
         },
         {
-          title: "Wired USB Connection Up to 4K",
-          body: "Supports 720P, 1080P, and 4K resolutions via USB cable with smooth 60 FPS output and ultra-low latency for gaming and professional presentations."
+          title: "Bluetooth HID Keyboard & Mouse for iOS",
+          body: "Turn macOS into a wireless Bluetooth keyboard and mouse to remotely control your iPhone or iPad without jailbreaking, with built-in AssistiveTouch cursor guidance."
+        },
+        {
+          title: "Wired USB Connection Up to 4K 60FPS",
+          body: "Plug in via USB cable for 720P, 1080P, and crisp 4K streaming at a rock-solid 60 FPS with ultra-low latency for mobile gaming and live product demos."
         },
         {
           title: "Wi-Fi Wireless Mirroring Up to 2.5K",
-          body: "Wirelessly mirror over your local network at up to 2.5K resolution. Cable-free convenience for meeting presentations and living room entertainment."
+          body: "Mirror iOS and Android wirelessly over your local Wi-Fi network at up to 2.5K resolution—stay completely untethered during meetings or couch relaxation."
         },
         {
-          title: "Record Mirror Screen to MP4, MOV & GIF",
-          body: "Capture mirrored video and system audio directly to MP4, MOV, or animated GIF files without taking up phone storage space."
+          title: "Simultaneous Cross-OS Multi-Device Sync",
+          body: "Mirror multiple iPhones, iPads, and Android phones onto the same Mac screen side-by-side—ideal for dual-phone workflows and cross-platform UI testing."
         },
         {
-          title: "Real-Time Screenshot Capture (PNG & JPEG)",
-          body: "Take instant high-resolution screenshots in lossless PNG or compressed JPEG formats with a single click on your Mac."
+          title: "Record Screen & Audio to MP4, MOV & GIF",
+          body: "Capture crystal-clear video and audio from your mirrored Android or iOS screen directly to MP4, MOV, or animated GIF without filling up phone storage."
         },
         {
-          title: "Cast from 200+ Video Platforms",
-          body: "Effortlessly cast movies and live streams from YouTube, Tencent Video, iQiyi, and 200+ online video streaming sites to your Mac."
+          title: "One-Click Instant Screenshots (PNG & JPEG)",
+          body: "Snap pixel-sharp screenshots directly from the floating toolbar in lossless PNG or compact JPEG—ready immediately for docs, slides, or bug reports."
         },
         {
-          title: "Lossless Audio Sync & Speaker Playback",
-          body: "Stream high-fidelity system audio from iOS to your Mac speakers. Listen to phone music, podcasts, and video audio in pristine quality."
+          title: "Cast from 200+ Online Video Platforms",
+          body: "Push HD movies, dramas, and livestreams from YouTube, Twitch, iQiyi, and 200+ video sites directly onto your Mac's Retina display."
+        },
+        {
+          title: "Lossless System Audio Sync to Mac",
+          body: "Stream music, podcasts, game soundtracks, and notification audio directly to your Mac speakers in pristine sync."
+        },
+        {
+          title: "Floating Toolbar & Always-on-Top Pin",
+          body: "Each mirroring window features a sleek collapsible side bar for Always-on-Top pinning, Android Back/Home navigation, 1-click recording, snapshots, and mute."
+        },
+        {
+          title: "Private Local Connection & Quick Setup",
+          body: "All video streams and input events stay 100% inside your local USB/Wi-Fi/Bluetooth link. Clear built-in setup guides get Android debugging and iOS Bluetooth ready in seconds."
         }
       ],
       showcase: [
         {
-          title: "Big-Screen Movies, Music & Gaming",
-          body: "Cast HD movies and TV shows from YouTube and 200+ streaming sites to your Mac's Retina display. Experience zero-lag 4K 60FPS mobile gaming and listen to phone music on Mac speakers."
+          title: "Big-Screen Movies, Music & Gaming (iOS & Android)",
+          body: "Cast HD movies from YouTube and 200+ streaming sites onto your Mac's Retina screen, enjoy zero-lag 4K 60FPS mobile gaming via USB, and route mobile audio cleanly to your desktop speakers."
         },
         {
-          title: "Online Course, App Demo & Multi-Device Testing",
-          body: "Record iOS screen tutorials directly to MP4, MOV, or GIF files on Mac with real-time PNG/JPEG snapshots. Simultaneously mirror multiple test devices for seamless multi-device QA."
+          title: "Online Courses, Recording & Multi-Device Comparison",
+          body: "Record iPhone, iPad, or Android tutorials straight into MP4, MOV, or GIF with one-click PNG/JPEG captures. Run iOS and Android devices side by side on Mac for effortless cross-platform QA."
+        },
+        {
+          title: "Full Mac Keyboard & Mouse Control for Android",
+          body: "Stop interrupting your flow to grab your Android phone. Answer WhatsApp, WeChat, or Slack messages with your mechanical keyboard, scroll feeds with your mouse wheel, and drive real hardware demos straight from Mac."
+        },
+        {
+          title: "Emulate a Bluetooth Keyboard & Mouse to Control iOS",
+          body: "Apple's Universal Control leaves iPhone behind—DeviceMirror bridges the gap. Pair your Mac as a native Bluetooth HID peripheral to control your iPhone or iPad pointer and typing directly from your desk without jailbreaking."
         }
       ]
     },
