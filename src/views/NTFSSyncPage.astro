@@ -2,6 +2,7 @@
 import SiteLayout from "../layouts/SiteLayout.astro";
 import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
+import FeaturedGuides from "../components/FeaturedGuides.astro";
 import { getDictionary, getLangHref, DEFAULT_LOCALE } from "../i18n";
 
 const { locale = DEFAULT_LOCALE, enableLangRedirect = false } = Astro.props;
@@ -423,6 +424,8 @@ const altDe = "https://fineusing.com/de/ntfssync.html";
       </div>
     </div>
   </section>
+
+  <FeaturedGuides product="NTFSSync" locale={locale} />
 
   <Footer locale={locale} />
 </SiteLayout>

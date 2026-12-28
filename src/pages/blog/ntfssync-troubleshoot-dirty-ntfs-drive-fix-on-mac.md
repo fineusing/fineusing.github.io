@@ -1,8 +1,8 @@
 ---
 layout: ../../layouts/BlogPostLayout.astro
-title: "NTFS Drive Unsafely Ejected on Windows? How to Run First Aid and Repair on Mac"
+title: "Fix Read-Only NTFS Drive on Mac (Dirty Bit Repair)"
 date: "2025-02-27"
-description: "Why does an external NTFS hard drive suddenly become read-only on Mac after being plugged into a Windows PC? Learn about the Dirty Bit, Windows Fast Startup, and how to repair NTFS directly on macOS using NTFSSync."
+description: "External NTFS drive stuck read-only on macOS after Windows Fast Startup or unsafe ejection? Learn how to clear the Dirty Bit and safely repair NTFS without losing data."
 tags: ["NTFSSync", "NTFS Repair", "Read Only Mac", "Dirty Bit", "First Aid", "Windows Fast Startup"]
 product: "NTFSSync"
 ---

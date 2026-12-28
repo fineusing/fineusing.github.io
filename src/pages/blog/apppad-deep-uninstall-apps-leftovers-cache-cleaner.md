@@ -1,8 +1,8 @@
 ---
 layout: ../../layouts/BlogPostLayout.astro
-title: "Stop Just Dragging Apps to the Trash: How to Deep-Uninstall and Clean Leftovers on Mac"
+title: "Completely Uninstall Mac Apps & Clean Leftover Caches"
 date: "2025-03-02"
-description: "Think dragging an application bundle to the Trash completely uninstalls it on macOS? Think again. Learn where hidden caches and support files linger, and how AppPad's right-click Deep Uninstall wipes them clean in seconds."
+description: "Dragging an app to Trash leaves gigabytes of caches and plists in ~/Library. See how to deep-uninstall Mac apps and remove hidden leftover files cleanly."
 tags: ["AppPad", "Uninstall Mac Apps", "Deep Uninstall", "Clean Caches", "macOS Storage", "App Cleaner"]
 product: "AppPad"
 ---

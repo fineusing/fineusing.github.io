@@ -9,7 +9,9 @@
   var cleanPath = path.replace(/^\/(cn|ja|tc|fr|de)(?=\/|$)/, '') || '/';
   var targetPath = cleanPath.startsWith('/') ? cleanPath : '/' + cleanPath;
 
-  if (storedLang === 'en') {
+  // Respect explicit user choice stored in localStorage only.
+  // Never auto-redirect first-time visitors or search crawlers by navigator.language.
+  if (!storedLang || storedLang === 'en') {
     return;
   }
 
@@ -46,33 +48,5 @@
       window.location.href = '/de' + targetPath;
     }
     return;
-  }
-
-  var userLang = (navigator.language || navigator.userLanguage || '').toLowerCase();
-  if (userLang.indexOf('ja') !== -1) {
-    if (!isJa) {
-      window.location.href = '/ja' + targetPath;
-    }
-  } else if (
-    userLang.indexOf('zh-tw') !== -1 ||
-    userLang.indexOf('zh-hk') !== -1 ||
-    userLang.indexOf('zh-mo') !== -1 ||
-    userLang.indexOf('zh-hant') !== -1
-  ) {
-    if (!isTc) {
-      window.location.href = '/tc' + targetPath;
-    }
-  } else if (userLang.indexOf('zh') !== -1) {
-    if (!isCn) {
-      window.location.href = '/cn' + targetPath;
-    }
-  } else if (userLang.indexOf('fr') !== -1) {
-    if (!isFr) {
-      window.location.href = '/fr' + targetPath;
-    }
-  } else if (userLang.indexOf('de') !== -1) {
-    if (!isDe) {
-      window.location.href = '/de' + targetPath;
-    }
   }
 })();

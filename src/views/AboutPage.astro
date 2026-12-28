@@ -1,0 +1,216 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+import { getDictionary, getBasePath, getLangHref, DEFAULT_LOCALE } from "../i18n";
+
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const dict = getDictionary(locale);
+const base = getBasePath(locale);
+const langHref = getLangHref(locale, "/about.html");
+
+const canonical = locale === DEFAULT_LOCALE
+  ? "https://fineusing.com/about.html"
+  : `https://fineusing.com/${locale}/about.html`;
+const altEn = "https://fineusing.com/about.html";
+const altZh = "https://fineusing.com/cn/about.html";
+const altJa = "https://fineusing.com/ja/about.html";
+const altTc = "https://fineusing.com/tc/about.html";
+const altFr = "https://fineusing.com/fr/about.html";
+const altDe = "https://fineusing.com/de/about.html";
+
+const copyMap: Record<string, any> = {
+  en: {
+    pageTitle: "About Fineusing | Independent macOS Utility Software Studio",
+    metaDesc: "Learn about Fineusing, the independent macOS engineering team behind DeviceMirror, AConverter, NTFSSync, Rightly, AppPad, and ZipGo.",
+    heading: "About Fineusing",
+    lead: "We build focused, native macOS utilities engineered in Swift and Apple frameworks—zero bloat, zero kernel hacks, and privacy-first local execution.",
+    storyTitle: "Why We Build Native Mac Software",
+    storyBody: "Fineusing started with a practical frustration: too many everyday Mac utilities either ship bloated cross-platform wrappers, rely on risky kernel extensions that break after macOS updates, or upload user files to remote servers. Every app in our lineup is built and tested directly on Apple Silicon and Intel Macs to feel fast, quiet, and native to macOS.",
+    principlesTitle: "Our Engineering Principles",
+    principles: [
+      { title: "100% Native Performance", body: "Built cleanly with Swift, AppKit/SwiftUI, AVFoundation, and Apple hardware acceleration for instant startup and minimal memory overhead." },
+      { title: "System Integrity First", body: "Tools like NTFSSync run completely in userspace via FUSE-T and NFS v4 so users never have to disable SIP or install legacy kexts." },
+      { title: "Privacy by Local Execution", body: "Whether mirroring devices over local USB/Wi-Fi/Bluetooth or batch-converting audio across 8 threads, your files and screens never touch our servers." },
+      { title: "Real-World Editorial Guides", body: "Every troubleshooting guide and benchmark on our blog reflects real tests performed on physical Macs, iPhones, iPads, and Android devices by our engineering team." }
+    ],
+    supportTitle: "Support & Verification",
+    supportBody: "Questions about compatibility, enterprise deployment, or technical guides? Reach our engineering team anytime via our Contact page.",
+    contactCta: "Contact Engineering Support",
+    productsCta: "Explore All Mac Apps"
+  },
+  cn: {
+    pageTitle: "关于 Fineusing | 专注 macOS 原生效率工具的独立研发团队",
+    metaDesc: "了解 Fineusing 工程团队：DeviceMirror、AConverter、NTFSSync、Rightly、AppPad 与 ZipGo 背后的 macOS 原生开发理念与技术坚守。",
+    heading: "关于 Fineusing",
+    lead: "我们专注于打造纯粹、轻快、无冗余的 macOS 原生工具——基于 Swift 与苹果原生底层框架构建，坚持本地隐私运算与零系统安全降级。",
+    storyTitle: "为什么坚持做原生 Mac 软件",
+    storyBody: "Fineusing 的创立源于日常开发中的真实痛点：市面上大量 Mac 工具要么套壳臃肿、要么依赖每次系统更新就崩溃的旧式内核扩展（Kext），要么把用户的音视频和文件强行上传到云端。我们的每一款应用都在 Apple Silicon 与 Intel 实机上反复打磨，力求与 macOS 原生交互融为一体。",
+    principlesTitle: "我们的工程准则",
+    principles: [
+      { title: "原生 Swift 性能体验", body: "基于 Swift、AppKit / SwiftUI 与苹果硬件加速框架编写，启动响应达到毫秒级，告别 Electron 套壳卡顿。" },
+      { title: "绝不牺牲系统完整性", body: "以 NTFSSync 为例，坚持采用 FUSE-T 用户态 NFS v4 架构，无需关闭 SIP 系统保护，彻底告别内核恐慌风险。" },
+      { title: "隐私优先的本地执行", body: "无论是 DeviceMirror 的局域网/USB/蓝牙跨屏传输，还是 AConverter 的 8 线程音视频转码，所有数据均在您的 Mac 本地闭环完成。" },
+      { title: "基于实测的技术手记", body: "本站发布的所有排查指南与性能对比均来自工程团队在真实 Mac、iPhone、iPad 与安卓真机上的实际测试记录。" }
+    ],
+    supportTitle: "技术支持与联系",
+    supportBody: "如果您对软件兼容性、版本更新或技术指南有任何建议，欢迎随时联系我们的开发团队。",
+    contactCta: "联系开发团队",
+    productsCta: "浏览全部产品"
+  },
+  tc: {
+    pageTitle: "關於 Fineusing | 專注 macOS 原生效率工具的獨立研發團隊",
+    metaDesc: "瞭解 Fineusing 工程團隊：DeviceMirror、AConverter、NTFSSync、Rightly、AppPad 與 ZipGo 背後的 macOS 原生開發理念與技術堅持。",
+    heading: "關於 Fineusing",
+    lead: "我們專注於打造純粹、輕快、無冗餘的 macOS 原生工具——採用 Swift 與 Apple 原生架構開發，堅持本機隱私運算與零系統安全降級。",
+    storyTitle: "為何堅持打造原生 Mac 軟體",
+    storyBody: "Fineusing 源於日常工作中的真實痛點：許多 Mac 工具不是套殼臃腫，就是依賴容易隨 macOS 升級失效的傳統核心擴充套件（Kext），甚至將使用者檔案上傳至雲端。我們的每款軟體皆在 Apple Silicon 與 Intel 實機上反覆調校，追求如系統內建般的流暢手感。",
+    principlesTitle: "我們的工程準則",
+    principles: [
+      { title: "原生 Swift 效能體驗", body: "採用 Swift、AppKit / SwiftUI 與硬體加速架構編寫，毫秒級啟動回應，遠離跨平台套殼軟體的卡頓。" },
+      { title: "不犧牲系統安全完整性", body: "如 NTFSSync 全面採用 FUSE-T 使用者空間 NFS v4 架構，免停用 SIP 保護，徹底告別核心當機隱憂。" },
+      { title: "隱私優先的本機運算", body: "無論是 DeviceMirror 區域網路/USB/藍牙投影反控，還是 AConverter 8 執行緒音訊轉檔，資料全程保留於您的 Mac 本機。" },
+      { title: "實機驗證的技術指南", body: "本站所有排障與實測文章皆由工程團隊於真實 Mac、iPhone、iPad 與 Android 裝置上驗證撰寫。" }
+    ],
+    supportTitle: "技術支援與聯絡",
+    supportBody: "對軟體相容性或技術教學有任何建議？歡迎隨時透過聯絡頁面與工程團隊交流。",
+    contactCta: "聯絡工程團隊",
+    productsCta: "瀏覽全部產品"
+  },
+  ja: {
+    pageTitle: "Fineusing について | macOS ネイティブユーティリティ開発チーム",
+    metaDesc: "DeviceMirror、AConverter、NTFSSync、Rightly、AppPad、ZipGo を開発する独立系 macOS ソフトウェアスタジオ Fineusing の技術方針と概要。",
+    heading: "Fineusing について",
+    lead: "Swift と Apple ネイティブフレームワークを基盤に、肥大化・危険なカーネル拡張・不要なクラウド送信のない高速で安全な Mac アプリを開発しています。",
+    storyTitle: "ネイティブ Mac アプリにこだわる理由",
+    storyBody: "Fineusing は日々の開発現場での不満から生まれました。重たいクロスプラットフォーム製ラッパー、macOS アップデートごとに不安定になるカーネル拡張、ローカルファイルを外部サーバーへ送信するオンラインツールを排し、Apple Silicon / Intel Mac 実機で徹底的にテストされた純正品のような操作感を提供します。",
+    principlesTitle: "開発・エンジニアリング原則",
+    principles: [
+      { title: "100% ネイティブの高速動作", body: "Swift・AppKit / SwiftUI・AVFoundation を活用し、省メモリかつ瞬時の起動レスポンスを実現しています。" },
+      { title: "システム整合性（SIP）の保護", body: "NTFSSync は FUSE-T と NFS v4 を用いた完全ユーザー空間アーキテクチャを採用し、SIP 無効化や kext 導入を不要にしました。" },
+      { title: "ローカル完結によるプライバシー保護", body: "画面ミラーリングも 8 スレッド音声変換も、データはお使いの Mac 内部だけで完結し外部へ一切送信されません。" },
+      { title: "実機検証に基づく実践ガイド", body: "ブログ上のすべてのトラブルシューティング記事は、実際の Mac・iPhone・Android 実機での検証結果をもとに執筆しています。" }
+    ],
+    supportTitle: "サポートとお問い合わせ",
+    supportBody: "動作環境のご相談や不具合報告については、お問い合わせページよりエンジニアリングチームまでご連絡ください。",
+    contactCta: "開発チームへ問い合わせる",
+    productsCta: "すべての Mac アプリを見る"
+  },
+  fr: {
+    pageTitle: "À propos de Fineusing | Studio indépendant d'utilitaires macOS",
+    metaDesc: "Découvrez Fineusing, l'équipe d'ingénierie macOS derrière DeviceMirror, AConverter, NTFSSync, Rightly, AppPad et ZipGo.",
+    heading: "À propos de Fineusing",
+    lead: "Nous concevons des utilitaires macOS natifs en Swift — sans surcharge, sans extension de noyau risquée et avec un traitement 100 % local respectueux de votre vie privée.",
+    storyTitle: "Pourquoi nous privilégions le logiciel Mac natif",
+    storyBody: "Fineusing est né d'un constat concret : trop d'utilitaires Mac reposent sur des wrappers lourds, des extensions de noyau fragiles ou l'envoi de fichiers vers des serveurs tiers. Chaque application est testée sur Mac Apple Silicon et Intel pour offrir réactivité et fiabilité natives.",
+    principlesTitle: "Nos principes d'ingénierie",
+    principles: [
+      { title: "Performance native en Swift", body: "Développé avec Swift, AppKit/SwiftUI et l'accélération matérielle Apple pour une réactivité instantanée." },
+      { title: "Sécurité système préservée", body: "NTFSSync fonctionne intégralement en espace utilisateur via FUSE-T et NFS v4, sans jamais désactiver SIP." },
+      { title: "Traitement local et confidentiel", body: "Du miroir d'écran USB/Wi-Fi/Bluetooth à la conversion audio 8 threads, vos données restent sur votre Mac." },
+      { title: "Guides techniques vérifiés sur matériel réel", body: "Chaque tutoriel publié sur notre blog s'appuie sur des tests concrets réalisés sur Mac, iPhone, iPad et Android." }
+    ],
+    supportTitle: "Support technique",
+    supportBody: "Une question sur la compatibilité macOS ou nos guides techniques ? Contactez directement notre équipe.",
+    contactCta: "Contacter l'équipe",
+    productsCta: "Découvrir nos apps Mac"
+  },
+  de: {
+    pageTitle: "Über Fineusing | Unabhängiges macOS-Softwarestudio",
+    metaDesc: "Erfahren Sie mehr über Fineusing, das macOS-Entwicklungsteam hinter DeviceMirror, AConverter, NTFSSync, Rightly, AppPad und ZipGo.",
+    heading: "Über Fineusing",
+    lead: "Wir entwickeln schlanke, native macOS-Werkzeuge in Swift — ohne Ballast, ohne unsichere Kernel-Erweiterungen und mit konsequent lokaler Datenverarbeitung.",
+    storyTitle: "Warum wir konsequent nativ für macOS entwickeln",
+    storyBody: "Fineusing entstand aus einem praktischen Anspruch: Zu viele Mac-Tools nutzen träge Wrapper, riskante Kernel-Treiber oder laden Nutzerdaten auf fremde Server hoch. Jede Anwendung wird auf Apple Silicon und Intel Macs intensiv getestet.",
+    principlesTitle: "Unsere Entwicklungsprinzipien",
+    principles: [
+      { title: "100 % native Swift-Performance", body: "Entwickelt mit Swift, AppKit/SwiftUI und Apple-Hardwarebeschleunigung für blitzschnelle Reaktionszeiten." },
+      { title: "Systemintegrität an erster Stelle", body: "NTFSSync arbeitet komplett im Userspace über FUSE-T und NFS v4 — ohne SIP-Deaktivierung oder alte Kexts." },
+      { title: "Datenschutz durch lokale Ausführung", body: "Ob Screen Mirroring oder 8-Thread-Audiokonvertierung: Alle Daten bleiben lokal auf Ihrem Mac." },
+      { title: "Praxiserprobte Fachartikel", body: "Alle Anleitungen in unserem Blog basieren auf eigenen Tests mit physischen Macs, iPhones, iPads und Android-Geräten." }
+    ],
+    supportTitle: "Support & Kontakt",
+    supportBody: "Fragen zur Kompatibilität oder zu unseren Anleitungen? Schreiben Sie unserem Entwicklerteam jederzeit.",
+    contactCta: "Support kontaktieren",
+    productsCta: "Alle Mac-Apps entdecken"
+  }
+};
+
+const copy = copyMap[locale] || copyMap.en;
+
+const aboutLdJson = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  name: copy.heading,
+  description: copy.metaDesc,
+  url: canonical,
+  mainEntity: {
+    "@type": "Organization",
+    name: "Fineusing",
+    url: "https://fineusing.com",
+    logo: "https://fineusing.com/apple-touch-icon.png",
+    description: copy.lead
+  }
+});
+---
+<SiteLayout lang={dict.langTag}>
+  <Fragment slot="head">
+    <title>{copy.pageTitle}</title>
+    <meta name="description" content={copy.metaDesc} />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={altEn} />
+    <link rel="alternate" hreflang="zh-Hans" href={altZh} />
+    <link rel="alternate" hreflang="ja" href={altJa} />
+    <link rel="alternate" hreflang="zh-Hant" href={altTc} />
+    <link rel="alternate" hreflang="fr" href={altFr} />
+    <link rel="alternate" hreflang="de" href={altDe} />
+    <link rel="alternate" hreflang="x-default" href={altEn} />
+    <script type="application/ld+json" set:html={aboutLdJson}></script>
+  </Fragment>
+
+  <Navbar locale={locale} langHref={langHref} />
+
+  <main class="pt-32 pb-20 px-4">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-14">
+        <h1 class="text-4xl md:text-5xl font-bold text-slate-900 tracking-tight mb-5">{copy.heading}</h1>
+        <p class="text-lg md:text-xl text-slate-600 leading-relaxed max-w-2xl mx-auto">{copy.lead}</p>
+      </div>
+
+      <section class="bg-slate-50 border border-slate-200/80 rounded-2xl p-8 mb-12">
+        <h2 class="text-2xl font-bold text-slate-900 mb-3">{copy.storyTitle}</h2>
+        <p class="text-slate-600 leading-relaxed text-base">{copy.storyBody}</p>
+      </section>
+
+      <section class="mb-14">
+        <h2 class="text-2xl font-bold text-slate-900 mb-6">{copy.principlesTitle}</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {copy.principles.map((item: any) => (
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs">
+              <h3 class="text-lg font-bold text-slate-900 mb-2">{item.title}</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">{item.body}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="bg-slate-900 text-white rounded-2xl p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div>
+          <h2 class="text-xl font-bold mb-2">{copy.supportTitle}</h2>
+          <p class="text-slate-300 text-sm leading-relaxed max-w-xl">{copy.supportBody}</p>
+        </div>
+        <div class="flex flex-wrap gap-3 shrink-0">
+          <a href={`${base}/contact.html`} class="px-5 py-2.5 bg-white text-slate-900 hover:bg-slate-100 rounded-xl font-semibold text-sm transition-colors">
+            {copy.contactCta}
+          </a>
+          <a href={`${base}/index.html`} class="px-5 py-2.5 bg-slate-800 hover:bg-slate-700 text-white rounded-xl font-semibold text-sm transition-colors">
+            {copy.productsCta}
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <Footer locale={locale} />
+</SiteLayout>

@@ -2,6 +2,7 @@
 import SiteLayout from "../layouts/SiteLayout.astro";
 import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
+import FeaturedGuides from "../components/FeaturedGuides.astro";
 import { getDictionary, getLangHref, DEFAULT_LOCALE } from "../i18n";
 
 const { locale = DEFAULT_LOCALE, enableLangRedirect = false } = Astro.props;
@@ -539,6 +540,8 @@ const altDe = "https://fineusing.com/de/aconverter.html";
       </a>
     </div>
   </section>
+
+  <FeaturedGuides product="AConverter" locale={locale} />
 
   <Footer locale={locale} />
 </SiteLayout>

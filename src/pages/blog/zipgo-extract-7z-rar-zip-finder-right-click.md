@@ -1,8 +1,8 @@
 ---
 layout: ../../layouts/BlogPostLayout.astro
-title: "How to Extract 7Z, RAR, and ZIP Archives Directly from Finder Right-Click on Mac"
+title: "Extract 7Z, RAR & ZIP via Finder Right-Click on Mac"
 date: "2025-02-12"
-description: "Tired of bloated third-party unarchivers opening cluttering windows? Learn how to unpack 30+ archive formats including 7Z, RAR, and ZIP straight from the macOS Finder right-click menu."
+description: "Unpack 7Z, RAR, ZIP, and 30+ archive formats straight from Finder's right-click menu on macOS—no bloated windows, zero Terminal commands."
 tags: ["ZipGo", "macOS", "Archiver", "Unzip 7z RAR", "Productivity"]
 product: "ZipGo"
 ---

@@ -1,8 +1,8 @@
 ---
 layout: ../../layouts/BlogPostLayout.astro
-title: "How to Cleanly Compress ZIP on Mac for Windows Users: Strip __MACOSX and .DS_Store Clutter"
+title: "Create Clean ZIPs on Mac Without __MACOSX or .DS_Store"
 date: "2026-10-19"
-description: "Sending ZIP files from Mac to Windows colleagues or clients often exposes annoying __MACOSX folders and hidden ._ shadow files. Here is how to create pristine, cross-platform archives with ZipGo."
+description: "Stop sending embarrassing __MACOSX and .DS_Store junk to Windows clients. Learn how to strip hidden macOS metadata automatically from Finder right-click."
 tags: ["ZipGo", "macOS", "Windows", "Productivity", "Finder"]
 product: "ZipGo"
 ---

@@ -1,0 +1,97 @@
+---
+import { DEFAULT_LOCALE, getBasePath } from "../i18n";
+
+const { product, locale = DEFAULT_LOCALE } = Astro.props;
+const base = getBasePath(locale);
+
+const allModules = import.meta.glob("/src/pages/**/*.md", { eager: true }) as Record<string, any>;
+const prefixDir = locale === DEFAULT_LOCALE ? "/src/pages/blog/" : `/src/pages/${locale}/blog/`;
+
+const guides = Object.entries(allModules)
+  .filter(([filePath, mod]) => {
+    if (!filePath.startsWith(prefixDir)) return false;
+    return mod?.frontmatter?.product === product;
+  })
+  .map(([filePath, mod]) => {
+    let url = mod?.url || "";
+    if (url && !url.endsWith(".html")) {
+      url = `${url.replace(/\/+$/, "")}.html`;
+    }
+    return {
+      url,
+      title: mod?.frontmatter?.title ?? "",
+      description: mod?.frontmatter?.description ?? "",
+      date: mod?.frontmatter?.date ?? "",
+    };
+  })
+  .filter((g) => g.url && g.title)
+  .sort((a, b) => (a.date < b.date ? 1 : -1))
+  .slice(0, 4);
+
+const headingMap: Record<string, string> = {
+  en: `Popular ${product} Guides`,
+  cn: `${product} 精选实用指南`,
+  tc: `${product} 精選實用指南`,
+  ja: `${product} の人気実践ガイド`,
+  fr: `Guides pratiques ${product}`,
+  de: `Beliebte ${product}-Anleitungen`,
+};
+
+const subMap: Record<string, string> = {
+  en: "Step-by-step tutorials and real-world Mac workflows from our engineering team.",
+  cn: "来自开发团队实机验证的教程、排障技巧与实用工作流。",
+  tc: "來自開發團隊實機驗證的教學、排障技巧與實用工作流。",
+  ja: "開発チームが実機で検証したステップバイステップの解説とトラブル対策。",
+  fr: "Tutoriels pas à pas et retours d'expérience testés sur Mac par notre équipe.",
+  de: "Praxisnahe Schritt-für-Schritt-Anleitungen direkt von unserem Entwicklerteam.",
+};
+
+const allLabelMap: Record<string, string> = {
+  en: "Browse all guides →",
+  cn: "查看全部技术手记 →",
+  tc: "查看全部技術手記 →",
+  ja: "すべてのガイドを見る →",
+  fr: "Voir tous les guides →",
+  de: "Alle Anleitungen ansehen →",
+};
+---
+{guides.length > 0 && (
+  <section class="py-16 bg-slate-50 border-t border-slate-100">
+    <div class="max-w-screen-xl mx-auto px-4">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <h2 class="text-2xl md:text-3xl font-bold text-slate-900">{headingMap[locale] || headingMap.en}</h2>
+          <p class="text-slate-500 text-sm mt-2">{subMap[locale] || subMap.en}</p>
+        </div>
+        <a
+          href={`${base}/blog/index.html`}
+          class="text-sm font-semibold text-blue-600 hover:text-blue-800 transition-colors shrink-0"
+        >
+          {allLabelMap[locale] || allLabelMap.en}
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {guides.map((g) => (
+          <a
+            href={g.url}
+            class="group bg-white p-6 rounded-2xl border border-slate-200/80 hover:border-blue-400 hover:shadow-md transition-all flex flex-col justify-between"
+          >
+            <div>
+              <h3 class="text-base font-bold text-slate-900 group-hover:text-blue-600 transition-colors leading-snug mb-2">
+                {g.title}
+              </h3>
+              {g.description && (
+                <p class="text-sm text-slate-500 line-clamp-2 leading-relaxed">{g.description}</p>
+              )}
+            </div>
+            <div class="mt-4 text-xs font-semibold text-blue-600 flex items-center gap-1">
+              <span>{locale === "cn" ? "阅读指南" : locale === "tc" ? "閱讀指南" : locale === "ja" ? "記事を読む" : locale === "fr" ? "Lire l'article" : locale === "de" ? "Beitrag lesen" : "Read guide"}</span>
+              <span class="group-hover:translate-x-1 transition-transform">→</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+)}

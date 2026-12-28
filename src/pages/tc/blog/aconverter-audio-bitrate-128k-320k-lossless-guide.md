@@ -1,8 +1,8 @@
 ---
 layout: ../../../layouts/BlogPostLayout.astro
-title: "從 128kbps 到 320kbps 與無損：不同位元率音質雙盲實測與儲存空間性價比指南"
+title: "128k、320k 與無損音質差在哪？Mac 音訊轉檔位元率實測"
 date: "2026-10-29"
-description: "轉音訊時位元率究竟該選多少？以 AirPods、車載音響與專業監聽耳機實測 128k、192k、320k 與無損母帶的真實聽感差異，教你如何在音質與儲存空間之間找到黃金平衡點。"
+description: "轉檔時選 128k、320k MP3 還是無損 FLAC？實測 AirPods 與車載音響聽感與容量差異，一張表看懂音訊格式的最佳位元率設定。"
 tags: ["AConverter", "音訊位元率推薦", "MP3位元率設定", "128k與320k音質對比", "音訊壓縮", "發燒友聽感盲測"]
 product: "AConverter"
 locale: "tc"

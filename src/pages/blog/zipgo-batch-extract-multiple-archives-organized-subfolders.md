@@ -1,8 +1,8 @@
 ---
 layout: ../../layouts/BlogPostLayout.astro
-title: "Batch Extract Multiple Archives on Mac: How to Unpack Dozens of ZIPs into Organized Subfolders"
+title: "Batch Extract Multiple ZIPs into Folders on Mac"
 date: "2026-10-19"
-description: "Selected 30 zip files and double-clicked, only to have hundreds of loose documents splatter across your desktop? Learn how to batch extract multiple archives into dedicated subfolders on Mac with ZipGo."
+description: "Stop dumping hundreds of loose files onto your Desktop. Unpack multiple ZIP, RAR, and 7Z archives cleanly into separate subfolders from Mac Finder right-click."
 tags: ["ZipGo", "macOS", "Batch Processing", "Productivity", "Workflow"]
 product: "ZipGo"
 ---

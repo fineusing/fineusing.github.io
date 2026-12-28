@@ -1,7 +1,7 @@
 ---
 import { getBasePath, getDictionary, DEFAULT_LOCALE } from "../i18n";
 
-const { locale = DEFAULT_LOCALE, active = "", langHref = "/cn/", currentPath = "" } = Astro.props;
+const { locale = DEFAULT_LOCALE, active = "", langHref = "/cn/", currentPath = "", langOverrides = null } = Astro.props;
 const dict = getDictionary(locale);
 const base = getBasePath(locale);
 
@@ -22,12 +22,12 @@ const productsActive = active === "products";
 // Compute page links for language switcher
 const rawPage = currentPath || (langHref ? langHref.replace(/^\/(cn|ja|tc|fr|de)(?=\/|$)/, "") : "/index.html");
 const cleanPage = rawPage.startsWith("/") ? rawPage : `/${rawPage}`;
-const enHref = cleanPage;
-const cnHref = `/cn${cleanPage}`;
-const jaHref = `/ja${cleanPage}`;
-const tcHref = `/tc${cleanPage}`;
-const frHref = `/fr${cleanPage}`;
-const deHref = `/de${cleanPage}`;
+const enHref = langOverrides?.en ?? cleanPage;
+const cnHref = langOverrides?.cn ?? `/cn${cleanPage}`;
+const jaHref = langOverrides?.ja ?? `/ja${cleanPage}`;
+const tcHref = langOverrides?.tc ?? `/tc${cleanPage}`;
+const frHref = langOverrides?.fr ?? `/fr${cleanPage}`;
+const deHref = langOverrides?.de ?? `/de${cleanPage}`;
 ---
 <nav class="fixed w-full z-50 top-0 start-0 bg-white/90 backdrop-blur-md border-b border-gray-100">
   <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">

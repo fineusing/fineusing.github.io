@@ -33,6 +33,30 @@ const altTc = `https://fineusing.com${tcPath}`;
 const altFr = `https://fineusing.com${frPath}`;
 const altDe = `https://fineusing.com${dePath}`;
 
+// 动态检测当前文章在哪些语种下真实存在，避免删减低质量文章后输出指向 404 的 hreflang 或导航链接
+const allBlogModules = import.meta.glob("/src/pages/**/*.md", { eager: true }) as Record<string, any>;
+const slug = slugPath.replace(/^\/blog\//, "");
+
+const existsMap = {
+  en: Boolean(allBlogModules[`/src/pages/blog/${slug}.md`]),
+  cn: Boolean(allBlogModules[`/src/pages/cn/blog/${slug}.md`]),
+  ja: Boolean(allBlogModules[`/src/pages/ja/blog/${slug}.md`]),
+  tc: Boolean(allBlogModules[`/src/pages/tc/blog/${slug}.md`]),
+  fr: Boolean(allBlogModules[`/src/pages/fr/blog/${slug}.md`]),
+  de: Boolean(allBlogModules[`/src/pages/de/blog/${slug}.md`]),
+};
+
+const langOverrides = {
+  en: existsMap.en ? enPath : "/blog/index.html",
+  cn: existsMap.cn ? cnPath : "/cn/blog/index.html",
+  ja: existsMap.ja ? jaPath : "/ja/blog/index.html",
+  tc: existsMap.tc ? tcPath : "/tc/blog/index.html",
+  fr: existsMap.fr ? frPath : "/fr/blog/index.html",
+  de: existsMap.de ? dePath : "/de/blog/index.html",
+};
+
+const xDefaultHref = existsMap.en ? altEn : canonicalUrl;
+
 const productMetaMap: Record<string, any> = {
   Rightly: {
     name: "Rightly",
@@ -91,45 +115,236 @@ const productMetaMap: Record<string, any> = {
 };
 
 const currentProduct = product ? productMetaMap[product] : null;
+
+const heroImageMap: Record<string, string> = {
+  Rightly: "https://fineusing.com/img/rightly-home.png",
+  DeviceMirror: "https://fineusing.com/img/devicemirror-home.png",
+  AConverter: "https://fineusing.com/img/aconverter-home.png",
+  NTFSSync: "https://fineusing.com/img/ntfssync-home.png",
+  AppPad: "https://fineusing.com/img/apppad-home.png",
+  ZipGo: "https://fineusing.com/img/zipgo-home.png",
+};
+
+// 根据具体话题匹配最精准的产品实拍截图，彻底消除纯文字无图文章问题
+function resolveLocalScreenshot(s: string, prod?: string): string {
+  if (s.includes("control-android")) return "/img/devicemirror-control-android.png";
+  if (s.includes("control-iphone") || s.includes("bluetooth-hid") || s.includes("all-in-one")) return "/img/devicemirror-control-ios.png";
+  if (s.includes("record") || s.includes("multi-device") || s.includes("remote-meeting")) return "/img/devicemirror-record.png";
+  if (s.includes("game") || s.includes("cast-online-videos")) return "/img/devicemirror-bigscreen.png";
+  if (s.includes("ringtone") || s.includes("merge-combine") || s.includes("sample-rate")) return "/img/aconverter-waveform.png";
+  if (s.includes("bitrate") || s.includes("batch") || s.includes("flac-ape")) return "/img/aconverter-batch.png";
+  if (s.includes("dirty-ntfs") || s.includes("repair-erase") || s.includes("format-usb") || s.includes("format-windows")) return "/img/ntfssync-manage.png";
+  if (s.includes("read-write") || s.includes("apple-silicon") || s.includes("fuse-t")) return "/img/ntfssync-mount.png";
+  if (s.includes("preview-archive") || s.includes("extract-single")) return "/img/zipgo-preview.png";
+  if (s.includes("clean-zip") || s.includes("password-protected") || s.includes("aes-256") || s.includes("batch-extract")) return "/img/zipgo-archive.png";
+  if (s.includes("create-new-files")) return "/img/rightly-newfile.png";
+  if (s.includes("drag-and-drop") || s.includes("organize-apps")) return "/img/apppad-group.png";
+  if (s.includes("trackpad-gestures") || s.includes("custom-grid")) return "/img/apppad-setting.png";
+  if (prod === "DeviceMirror") return "/img/devicemirror-home.png";
+  if (prod === "AConverter") return "/img/aconverter-home.png";
+  if (prod === "NTFSSync") return "/img/ntfssync-home.png";
+  if (prod === "AppPad") return "/img/apppad-home.png";
+  if (prod === "ZipGo") return "/img/zipgo-home.png";
+  if (prod === "Rightly") return "/img/rightly-home.png";
+  return "/img/apppad-home.png";
+}
+
+const localScreenshot = resolveLocalScreenshot(slug, product);
+const postImage = `https://fineusing.com${localScreenshot}`;
+const homeUrl = `https://fineusing.com${base}/index.html`;
+const blogIndexUrl = `https://fineusing.com${base}/blog/index.html`;
+const authorLabel =
+  locale === "cn"
+    ? "Fineusing 工程团队 · macOS 实机验证"
+    : locale === "tc"
+    ? "Fineusing 工程團隊 · macOS 實機驗證"
+    : locale === "ja"
+    ? "Fineusing エンジニアリングチーム · macOS 実機検証済み"
+    : locale === "fr"
+    ? "Équipe d'ingénierie Fineusing · Testé sur macOS"
+    : locale === "de"
+    ? "Fineusing Engineering-Team · Auf macOS getestet"
+    : "Fineusing Engineering Team · Tested on macOS";
+
+const relatedHeading =
+  locale === "cn"
+    ? "更多精选实用指南"
+    : locale === "tc"
+    ? "更多精選實用指南"
+    : locale === "ja"
+    ? "関連する実践ガイド"
+    : locale === "fr"
+    ? "Guides connexes recommandés"
+    : locale === "de"
+    ? "Weitere hilfreiche Anleitungen"
+    : "Related Guides";
+
+// 同语种同产品的精选相关文章（仅读取真实留存文章，自动避免 404）
+const prefixDir = locale === DEFAULT_LOCALE ? "/src/pages/blog/" : `/src/pages/${locale}/blog/`;
+const relatedPosts = Object.entries(allBlogModules)
+  .filter(([filePath, mod]) => {
+    if (!filePath.startsWith(prefixDir)) return false;
+    const itemSlug = filePath.split("/").pop()?.replace(/\.md$/, "");
+    if (!itemSlug || itemSlug === slug) return false;
+    const fm = mod?.frontmatter ?? {};
+    return product ? fm.product === product : true;
+  })
+  .map(([filePath, mod]) => {
+    let url = mod?.url || "";
+    if (url && !url.endsWith(".html")) {
+      url = `${url.replace(/\/+$/, "")}.html`;
+    }
+    return {
+      url,
+      title: mod?.frontmatter?.title ?? "",
+      date: mod?.frontmatter?.date ?? "",
+    };
+  })
+  .filter((p) => p.url && p.title)
+  .sort((a, b) => (a.date < b.date ? 1 : -1))
+  .slice(0, 3);
+
+const articleLdJson = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      headline: title,
+      description: description || title,
+      image: postImage,
+      datePublished: date || "2026-10-01",
+      dateModified: date || "2026-11-30",
+      inLanguage: dict.langTag,
+      mainEntityOfPage: {
+        "@type": "WebPage",
+        "@id": canonicalUrl,
+      },
+      author: {
+        "@type": "Organization",
+        name: "Fineusing Engineering Team",
+        url: `https://fineusing.com${base}/about.html`,
+      },
+      publisher: {
+        "@type": "Organization",
+        name: "Fineusing",
+        url: "https://fineusing.com",
+        logo: {
+          "@type": "ImageObject",
+          url: "https://fineusing.com/apple-touch-icon.png",
+        },
+      },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: dict.nav.home,
+          item: homeUrl,
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: dict.nav.blog,
+          item: blogIndexUrl,
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: title,
+          item: canonicalUrl,
+        },
+      ],
+    },
+  ],
+});
 ---
 <SiteLayout lang={dict.langTag}>
   <Fragment slot="head">
     <title>{title} | Fineusing</title>
     {description && <meta name="description" content={description} />}
+    <meta name="robots" content="index, follow" />
     <meta property="og:title" content={`${title} | Fineusing`} />
     {description && <meta property="og:description" content={description} />}
     <meta property="og:type" content="article" />
     <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={postImage} />
     <link rel="canonical" href={canonicalUrl} />
-    <link rel="alternate" hreflang="en" href={altEn} />
-    <link rel="alternate" hreflang="zh-Hans" href={altZh} />
-    <link rel="alternate" hreflang="ja" href={altJa} />
-    <link rel="alternate" hreflang="zh-Hant" href={altTc} />
-    <link rel="alternate" hreflang="fr" href={altFr} />
-    <link rel="alternate" hreflang="de" href={altDe} />
-    <link rel="alternate" hreflang="x-default" href={altEn} />
+    {existsMap.en && <link rel="alternate" hreflang="en" href={altEn} />}
+    {existsMap.cn && <link rel="alternate" hreflang="zh-Hans" href={altZh} />}
+    {existsMap.ja && <link rel="alternate" hreflang="ja" href={altJa} />}
+    {existsMap.tc && <link rel="alternate" hreflang="zh-Hant" href={altTc} />}
+    {existsMap.fr && <link rel="alternate" hreflang="fr" href={altFr} />}
+    {existsMap.de && <link rel="alternate" hreflang="de" href={altDe} />}
+    <link rel="alternate" hreflang="x-default" href={xDefaultHref} />
+    <script type="application/ld+json" set:html={articleLdJson}></script>
   </Fragment>
 
-  <Navbar locale={locale} currentPath={enPath} />
+  <Navbar locale={locale} currentPath={enPath} langOverrides={langOverrides} />
 
   <article class="pt-32 pb-20 px-4">
     <div class="max-w-3xl mx-auto">
-      {currentProduct && (
-        <div class="mb-4">
-          <a
-            href={currentProduct.href}
-            class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-blue-600 hover:text-blue-800 transition-colors"
-          >
-            ← {currentProduct.name}
-          </a>
-        </div>
-      )}
+      <nav aria-label="Breadcrumb" class="mb-4 flex flex-wrap items-center gap-2 text-xs text-slate-500">
+        <a href={`${base}/index.html`} class="hover:text-blue-600 transition-colors">{dict.nav.home}</a>
+        <span>/</span>
+        <a href={`${base}/blog/index.html`} class="hover:text-blue-600 transition-colors">{dict.nav.blog}</a>
+        {currentProduct && (
+          <>
+            <span>/</span>
+            <a href={currentProduct.href} class="font-semibold text-blue-600 hover:text-blue-800 transition-colors">
+              {currentProduct.name}
+            </a>
+          </>
+        )}
+      </nav>
       <h1 class="text-3xl md:text-4xl font-bold text-slate-900 tracking-tight leading-tight">{title}</h1>
-      {date && <div class="text-sm text-slate-400 mt-4">{date}</div>}
+      <div class="flex flex-wrap items-center gap-3 text-sm text-slate-500 mt-4 pb-6 border-b border-slate-100">
+        <a href={`${base}/about.html`} class="inline-flex items-center gap-1.5 font-medium text-slate-700 hover:text-blue-600 transition-colors">
+          <span class="w-5 h-5 rounded-full bg-slate-900 text-white text-[10px] font-bold flex items-center justify-center">F</span>
+          {authorLabel}
+        </a>
+        {date && (
+          <>
+            <span class="text-slate-300">·</span>
+            <time datetime={date}>{date}</time>
+          </>
+        )}
+      </div>
       
+      {currentProduct && (
+        <figure class="mt-8 mb-8 rounded-2xl overflow-hidden border border-slate-200/80 bg-slate-50 shadow-xs">
+          <img
+            src={localScreenshot}
+            alt={title}
+            class="w-full h-auto object-cover"
+            loading="eager"
+          />
+          <figcaption class="px-4 py-2.5 text-xs text-slate-500 border-t border-slate-100 bg-white/80">
+            {currentProduct.name} — {currentProduct.tagline}
+          </figcaption>
+        </figure>
+      )}
+
       <div class="mt-8 markdown">
         <slot />
       </div>
+
+      {relatedPosts.length > 0 && (
+        <section class="mt-14 pt-8 border-t border-slate-200">
+          <h2 class="text-lg font-bold text-slate-900 mb-4">{relatedHeading}</h2>
+          <div class="grid grid-cols-1 gap-3">
+            {relatedPosts.map((rp) => (
+              <a
+                href={rp.url}
+                class="block p-4 rounded-xl border border-slate-200 bg-white hover:border-blue-400 hover:shadow-xs transition-all text-sm font-medium text-slate-800 hover:text-blue-600"
+              >
+                {rp.title} →
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
 
       {currentProduct && (
         <div class="mt-16 p-6 sm:p-8 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-center gap-6">

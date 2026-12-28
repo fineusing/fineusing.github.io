@@ -1,8 +1,8 @@
 ---
 layout: ../../layouts/BlogPostLayout.astro
-title: "Mirroring Both iPhone and Android Side-by-Side on One Mac Screen"
+title: "Mirror iPhone & Android Side-by-Side on One Mac Screen"
 date: "2026-11-30"
-description: "Running a primary iPhone alongside an Android work or test device? See how displaying iOS and Android simultaneously on one macOS desktop transforms cross-platform QA and dual-phone productivity."
+description: "Use a primary iPhone alongside an Android phone? Display both screens simultaneously on Mac for cross-platform UI testing and zero neck strain."
 tags: ["DeviceMirror", "Multi-Device Mirroring", "iPhone and Android", "Cross-Platform Testing", "macOS"]
 product: "DeviceMirror"
 ---
