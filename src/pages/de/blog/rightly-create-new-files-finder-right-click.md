@@ -2,73 +2,42 @@
 layout: ../../../layouts/BlogPostLayout.astro
 title: "Neue Dateien direkt per Rechtsklick im macOS Finder erstellen"
 date: "2025-02-10"
-description: "Vermissen Sie die Option „Neues Textdokument erstellen“ auf dem Mac? So erweitern Sie das Finder-Kontextmenü für Word, Excel, TXT, JSON und eigene Dateivorlagen mit Rightly."
+description: "Im Finder fehlt „Neue Datei erstellen“? Warum macOS das anders denkt, wo Workarounds wie touch oder Automator an Grenzen stoßen und wie Rightly Word, Excel, TXT, JSON und eigene Vorlagen ins Kontextmenü bringt."
 tags: ["Rightly", "macOS", "Finder", "Rechtsklick macOS", "Produktivität", "Dateiverwaltung"]
 product: "Rightly"
 locale: "de"
 ---
 
-Beim Wechsel von Windows zu macOS erleben viele Anwender eine ernüchternde Überraschung: **Im standardmäßigen Rechtsklick-Kontextmenü des Finders gibt es keinen Befehl zum Erstellen einer neuen Datei.**
+Wer von Windows auf macOS wechselt, sucht im Finder-Kontextmenü ziemlich schnell vergeblich nach „Neue Datei“. Ob kurze `.txt`-Notiz, neues Word-Dokument (`.docx`), Excel-Tabelle (`.xlsx`) oder eine `.json`-Datei für ein Projekt – im Standard muss man erst die jeweilige App öffnen, dort eine Datei anlegen und sie über den Speichern-Dialog wieder in den passenden Ordner navigieren.
 
-Egal ob Sie eine kurze `.txt`-Notiz anlegen, ein neues Word-Dokument (`.docx`), eine saubere Excel-Tabelle (`.xlsx`) vorbereiten oder eine `.json`-Konfigurationsdatei für ein Softwareprojekt benötigen: Auf dem Mac müssen Sie üblicherweise erst die jeweilige Anwendung starten, dort ein leeres Dokument anlegen und dieses anschließend mühsam über den Speichern-Dialog in das gewünschte Verzeichnis navigieren.
+## Warum macOS das nicht mitbringt
 
-Dieser umständliche Umweg unterbricht den Arbeitsfluss und kostet im Berufsalltag unnötig Zeit. Glücklicherweise lässt sich die native Dateierstellung per Rechtsklick auf dem Mac im Handumdrehen nachrüsten.
+Apple denkt traditionell App- und Dokument-zentriert: Erst Programm starten, dann Dokument erstellen, speichern irgendwo in iCloud Drive oder in „Zuletzt benutzt“. In der Praxis – in Repositories, Kundenordnern oder beim Sortieren von Unterlagen – arbeitet man aber oft ordnerzentriert: Man steht schon genau im richtigen Verzeichnis und will dort sofort eine Datei anlegen.
 
----
+## Gängige Workarounds und ihre Grenzen
 
-## Warum bietet macOS standardmäßig kein „Neues Dokument“-Menü?
+1. **`touch dateiname.txt` im Terminal**: Für reinen Text oder Code völlig okay. Für `.docx`, `.xlsx` oder `.key` unbrauchbar, weil eine leere 0-Byte-Datei von Office oder iWork als beschädigt abgewiesen wird.
+2. **Automator / Kurzbefehle-Schnellaktionen**: Funktionieren für einfache Fälle, sind aber oft träge und umständlich, sobald man mehrere Formate oder eigene Vorlagen pflegen will.
+3. **Ältere Tools mit Systemeingriff**: Manche alten Rechtsklick-Helfer verlangen das Abschalten von SIP oder patchen den Finder direkt – für ein einfaches Datei-Menü ein schlechtes Risiko-Nutzen-Verhältnis.
 
-Die Produktphilosophie von Apple basiert traditionell auf anwendungs- und dokumentenzentrierten Abläufen: macOS geht davon aus, dass Anwender zunächst ein Programm öffnen, darin Inhalte erzeugen und die Datei dann in der Cloud (iCloud Drive) oder unter „Zuletzt verwendet“ ablegen.
+## Saubere Lösung über die Finder Sync API: Rightly
 
-Im professionellen Alltag – egal ob in der Softwareentwicklung, im Projektmanagement, im Controlling oder bei Textern – organisieren Menschen ihre Arbeit jedoch fast immer über **klare Ordnerstrukturen**. Man öffnet einen Kundenordner oder ein Code-Repository im Finder und möchte genau an Ort und Stelle ein neues Dokument erzeugen.
+[Rightly](https://apps.apple.com/app/id6806805796) nutzt Apples offizielle **Finder Sync Extension API** und fügt dem Kontextmenü im Finder ein Untermenü **Neue Datei** hinzu – ohne SIP anzufassen.
 
----
-
-## Typische Behelfslösungen und ihre Schwächen
-
-Im Laufe der Jahre haben Mac-Nutzer verschiedene Workarounds entwickelt, die jedoch alle an Grenzen stoßen:
-
-1. **Terminal (`touch dateiname.txt`)**: Für Entwickler schnell getippt, für formatierte Dokumente wie Word, Excel oder Keynote jedoch völlig ungeeignet, da hierbei nur leere Null-Byte-Dateien entstehen, die Programme oft als beschädigt einstufen.
-2. **Automator- und Kurzbefehle-Schnellaktionen**: Häufig fehleranfällig, träge in der Ausführung und nicht in der Lage, dynamische Dokumentvorlagen sauber einzubinden.
-3. **Veraltete Drittanbieter-Tools**: Viele ältere Werkzeuge greifen tief in das Betriebssystem ein, verlangen die Deaktivierung des Systemintegritätsschutzes (SIP) oder verlangsamen den Finder spürbar.
-
----
-
-## Die saubere Lösung: Rightly für macOS
-
-Um dieses Problem ohne Eingriffe in die Systemsicherheit zu lösen, nutzt [Rightly](https://apps.apple.com/app/id6806805796) die offizielle **Finder Sync Extension API** von Apple.
-
-Rightly integriert sich nahtlos in das Finder-Kontextmenü. Überall dort, wo Sie mit der rechten Maustaste auf eine freie Fläche in einem Finder-Fenster klicken, steht Ihnen das Untermenü „Neue Datei“ zur Verfügung.
-
-### 1. Über 10 gängige Formate sofort einsatzbereit
-Direkt nach der Installation unterstützt Rightly alle essenziellen Büro- und Entwicklerformate:
-- **Office-Dokumente**: Word (`.docx`), Excel (`.xlsx`), PowerPoint (`.pptx`)
+### Mitgelieferte Formate
+- **Office**: Word (`.docx`), Excel (`.xlsx`), PowerPoint (`.pptx`)
 - **Apple iWork**: Pages (`.pages`), Numbers (`.numbers`), Keynote (`.key`)
-- **Entwickler- & Systemdateien**: Reiner Text (`.txt`), JSON (`.json`), XML (`.xml`), macOS Property List (`.plist`)
-- **Formatierter Text & Markdown**: Rich Text Format (`.rtf`), Markdown (`.md`)
+- **Text & Code**: `.txt`, `.rtf`, `.md`, `.json`, `.xml`, `.plist`
 
-Ein Klick erzeugt sofort eine gültige, formatkonforme Datei im aktuellen Verzeichnis, die Sie direkt umbenennen und öffnen können.
+Die Dateien sind echte, gültige Container im jeweiligen Format – kein 0-Byte-Dummy.
 
-### 2. Eigene Dokumentvorlagen einbinden
-Leere Dokumente sind nützlich, doch repetitive Aufgaben verlangen oft nach vordefinierten Layouts. In Rightly können Sie im Handumdrehen **eigene Dateivorlagen** hinterlegen:
-- Standardisierte Kundenverträge mit offiziellem Briefkopf und rechtlichen Hinweisen.
-- Entwickler-Starterdateien (`README.md`, `.gitignore`, boilerplate configs).
-- Vordefinierte Kalkulationstabellen für Spesenabrechnungen oder Angebotserstellungen.
+### Eigene Dateivorlagen
+Für wiederkehrende Aufgaben lassen sich eigene Musterdateien in den Einstellungen von Rightly ablegen, etwa Briefbögen, Vertragsgerüste, `README.md`-Templates, `.gitignore`-Dateien oder vorbereitete Kalkulationstabellen. Sie erscheinen danach direkt im selben Untermenü.
 
-Ziehen Sie die gewünschte Musterdatei einfach in die Einstellungen von Rightly – schon steht sie im Finder-Rechtsklick-Menü dauerhaft bereit.
+## Einrichtung in drei kurzen Schritten
 
----
+1. Rightly installieren und einmal öffnen.
+2. Unter *Systemeinstellungen > Datenschutz & Sicherheit > Erweiterungen > Finder-Erweiterungen* den Haken bei Rightly setzen.
+3. In einem Finder-Fenster auf eine freie Fläche rechtsklicken und **Neue Datei** wählen.
 
-## In einer Minute eingerichtet
-
-1. Laden Sie **Rightly** kostenlos aus dem [Mac App Store](https://apps.apple.com/app/id6806805796) herunter.
-2. Öffnen Sie die App und aktivieren Sie die Finder-Erweiterung unter *Systemeinstellungen > Datenschutz & Sicherheit > Erweiterungen > Finder-Erweiterungen*.
-3. Öffnen Sie ein beliebiges Finder-Fenster, klicken Sie mit rechts auf eine freie Fläche und wählen Sie **Neue Datei**.
-
-Keine Hintergrunddienste, die Ihr MacBook verlangsamen, und kein mühsames Einrichten von Skripten.
-
----
-
-## Fazit
-
-Eine einfache Funktion zum Erstellen neuer Dateien per Rechtsklick spart im Laufe eines Arbeitstages unzählige Fensterwechsel und Mausklicks. Wer eine schnelle, zeitgemäße Dateiverwaltung auf dem Mac schätzt, erweitert seinen Finder am besten mit [Rightly aus dem Mac App Store](https://apps.apple.com/app/id6806805796).
+Ein kleines Detail aus dem Alltag: In der Listenansicht eines sehr vollen Ordners erwischt man mit dem Rechtsklick leicht eine bestehende Datei statt der freien Fläche. Kurz unten in der Leiste neben die Liste klicken – oder auf die Spaltenansicht wechseln –, dann zeigt macOS das Ordner-Kontextmenü zuverlässig an.

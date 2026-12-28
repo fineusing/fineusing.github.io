@@ -2,62 +2,44 @@
 layout: ../../layouts/BlogPostLayout.astro
 title: "How to Create New Files from the Right-Click Menu in macOS Finder"
 date: "2025-02-10"
-description: "Missing the 'New Text Document' option on Mac? Learn how to add a native right-click file creation menu to Finder for TXT, DOCX, XLSX, JSON, and custom templates."
+description: "macOS Finder omits a 'New File' right-click option. Here are the usual workarounds, where they fall short, and how to add TXT, DOCX, XLSX, JSON, and custom templates with Rightly."
 tags: ["Rightly", "macOS", "Finder", "Productivity"]
 product: "Rightly"
 ---
 
-Switching from Windows to macOS often brings an unexpected surprise: **there is no native "New Document" option in the Finder right-click context menu.**
+One of the first surprises when moving from Windows to a Mac is right-clicking inside an empty Finder folder and realizing there is no **New > Text Document** option. Whether you want a blank `.txt` note, a `.docx` draft, an `.xlsx` sheet, or a `.json` config file, Finder expects you to open the app first, pick *File > New*, and then navigate back to that folder in the Save dialog.
 
-Whether you need a blank `.txt` note, a new `.docx` document, a clean `.xlsx` spreadsheet, or a `.json` configuration file for coding, macOS forces you to open the target application first, select *File > New*, and then manually save it to your desired folder. 
+## Why macOS Leaves It Out
 
-This multi-step workflow breaks your focus and wastes valuable time. Fortunately, you can bring native right-click file creation back to macOS with zero hassle.
+macOS has historically favored app-centric workflows: launch Pages or TextEdit, start writing, then decide where to store the file (often iCloud Drive or Recents). That feels natural for single documents, less so when you organize work by directory tree—code repos, client folders, research projects—and already have the destination folder open.
 
-## Why Doesn't macOS Have a "New File" Right-Click Menu?
+## Usual Workarounds (and Their Limits)
 
-Apple's design philosophy for macOS emphasizes document-centric and application-centric workflows. macOS assumes users launch an app first, create work within it, and then store files using iCloud Drive or recent documents.
+- **Terminal (`touch filename.ext`).** Great for empty text, Markdown, or config files if you already have a shell open. Doesn't help with valid binary Office/iWork files like `.docx`, `.xlsx`, or `.key`, which aren't just zero-byte files.
+- **Automator / Shortcuts Quick Actions.** Free and built into macOS, though wiring up prompts for filenames and multiple formats gets clunky, and binary templates still need extra scripting.
+- **Legacy Finder injection tools.** Older utilities that inject code into Finder can add right-click items, but often ask you to disable SIP and tend to break after major OS updates.
 
-However, for developers, writers, office professionals, and project managers, files are organized by **directory hierarchy**. You navigate to a specific client folder or code repository in Finder and want to create a new file *right there*.
+## Adding a Native "New File" Menu with Rightly
 
-## Common Workarounds (and Why They Fall Short)
+[Rightly](https://apps.apple.com/app/id6806805796) uses Apple's sandboxed Finder Sync extension API, so it adds file creation directly to Finder's context menu without modifying Finder itself.
 
-Over the years, Mac power users have relied on several workarounds:
+### Pre-configured Formats
+Right out of the box, the **New File** submenu covers common office and developer types:
 
-1. **Terminal (`touch filename.ext`)**: Fast for programmers, but inconvenient for everyday office files like Word, Excel, or Keynote.
-2. **AppleScript & Automator Quick Actions**: Can be clunky, often fail after major macOS updates, and lack document template capabilities.
-3. **Third-party background overlay tools**: Many older utilities inject code into system processes, requiring you to disable SIP (System Integrity Protection) or deal with sluggish Finder responsiveness.
+- **Microsoft Office:** `.docx`, `.xlsx`, `.pptx`
+- **Apple iWork:** `.pages`, `.numbers`, `.key`
+- **Plain & structured text:** `.txt`, `.rtf`, `.md`, `.json`, `.xml`, `.plist`
 
-## The Clean Solution: Rightly for macOS
+Because it copies real starter files rather than just creating empty stubs, Office and iWork apps open them without complaining about invalid headers.
 
-To solve this problem without compromising system stability, [Rightly](https://apps.apple.com/app/id6806805796) was built using Apple's official Finder Sync extension API.
+### Custom Templates
+Blank files only solve half the problem. If you repeatedly copy the same `README.md`, `.gitignore`, contract header, design brief, or meeting-notes skeleton, you can drop those starter files into Rightly's preferences and trigger them from the same right-click menu.
 
-Rightly deeply integrates into the macOS Finder context menu, giving you instant file creation wherever you right-click.
+### Setup
+1. Install **Rightly** from the Mac App Store.
+2. Open the app and enable its Finder extension in *System Settings > Extensions* (or *General > Login Items & Extensions* on newer macOS versions).
+3. Right-click inside any Finder folder and pick **New File**.
 
-### 1. Built-in Support for 10+ Standard Formats
-Right out of the box, right-clicking any empty area in Finder reveals a clean "New File" submenu with pre-configured formats:
-- **Office documents**: Word (`.docx`), Excel (`.xlsx`), PowerPoint (`.pptx`)
-- **Apple iWork**: Pages (`.pages`), Numbers (`.numbers`), Keynote (`.key`)
-- **Developer files**: Plain text (`.txt`), JSON (`.json`), XML (`.xml`), Property List (`.plist`)
-- **Rich documents**: Rich Text Format (`.rtf`), Markdown (`.md`)
+## Practical Note
 
-Clicking any format immediately generates a clean, valid file in the current directory, ready for editing.
-
-### 2. Custom Templates: Company Letterheads, Skeletons, and Boilerplates
-Standard blank files are helpful, but repetitive work usually requires boilerplate. Rightly allows you to register **Custom File Templates**:
-- Company contract templates with headers and legal disclaimers.
-- Project starter files (`README.md`, `.gitignore`, boilerplate code).
-- Design project briefs and standardized meeting minutes.
-
-Drag any template file into Rightly's preferences, and it immediately appears in your right-click menu.
-
-## How to Set Up Right-Click File Creation in 1 Minute
-
-1. Download **Rightly** from the Mac App Store.
-2. Launch the app and grant Finder Extension permissions in *System Settings > Extensions*.
-3. Open any Finder window, right-click, and select **New File**.
-
-No background daemons slowing down your system, and no complex setup required.
-
-## Conclusion
-
-A simple right-click file creation feature saves dozens of window switches every workday. If you want a faster, smoother macOS file management workflow, [install Rightly from the Mac App Store](https://apps.apple.com/app/id6806805796) and streamline your daily desk work.
+If you only ever need an empty `.txt` or `.md` file inside a coding project, `touch` in Terminal or creating the file inside your editor is faster than reaching for Finder. A right-click menu pays off once you're regularly dropping `.docx`/`.xlsx` files and reusable starter templates straight into client or project folders.

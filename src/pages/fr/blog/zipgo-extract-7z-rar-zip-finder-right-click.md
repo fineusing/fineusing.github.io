@@ -2,64 +2,47 @@
 layout: ../../../layouts/BlogPostLayout.astro
 title: "Comment décompresser les archives 7Z, RAR et ZIP directement depuis le clic droit Finder sur Mac"
 date: "2025-02-12"
-description: "Marre des logiciels lourds qui ouvrent des fenêtres encombrantes ? Apprenez à décompresser plus de 30 formats (7Z, RAR, ZIP) directement depuis le menu contextuel du Finder sur macOS avec ZipGo."
+description: "Décompresser plus de 30 formats (7Z, RAR, ZIP, TAR, ISO) directement depuis le menu contextuel du Finder sur macOS, sans fenêtre flottante encombrante, avec ZipGo."
 tags: ["ZipGo", "macOS", "Archiveur", "Décompresser 7Z RAR", "Productivité", "Clic droit Finder"]
 product: "ZipGo"
 locale: "fr"
 ---
 
-Manipuler des archives compressées fait partie des gestes informatiques les plus banals. Qu'il s'agisse de télécharger des dépôts de code source, de réceptionner des maquettes de design ou de déballer des pièces jointes professionnelles, nous croisons des archives à longueur de journée.
+Réceptionner des dépôts compressés, des livrables graphiques ou des pièces jointes fait partie du quotidien. Sur macOS, l'expérience par défaut reste pourtant limitée :
 
-Pourtant, sur macOS, l'expérience de décompression par défaut s'avère particulièrement décevante :
-- **L'Utilitaire d'archive de macOS ne prend en charge que le format ZIP de base** : double-cliquez sur un fichier `.7z` ou `.rar`, et le système vous annonce froidement qu'il est incapable d'ouvrir l'élément.
-- **Les logiciels tiers traditionnels ouvrent des fenêtres invasives** : vous double-cliquez, une fenêtre flottante encombre l'écran, vous demande de choisir un dossier de destination, vous invite à acheter une licence premium et disperse vos documents de manière désordonnée.
+- **L'Utilitaire d'archive** gère le `.zip` (et quelques formats Unix courants), mais échoue sur `.7z` et `.rar`.
+- **Beaucoup d'utilitaires tiers** ouvrent à chaque double-clic une fenêtre dédiée qui demande un dossier de destination, coupe l'élan et finit par encombrer l'écran.
 
-Il existe une approche infiniment plus directe et épurée : tout réaliser au sein du **menu contextuel du clic droit dans le Finder** grâce à [ZipGo](https://apps.apple.com/app/id6799313183).
+Passer directement par le **menu contextuel du Finder** avec [ZipGo](https://apps.apple.com/app/id6799313183) évite ces aller-retours.
 
----
+## Les formats que l'on croise réellement hors `.zip`
 
-## La fragmentation des formats de compression
+- **7Z (`.7z`)** : bon taux de compression grâce à LZMA, fréquent pour les logiciels, sauvegardes et jeux de données lourds.
+- **RAR (`.rar`)** : encore très répandu dans l'univers Windows, le jeu vidéo et le partage de médias.
+- **TAR / GZ / BZ2 / XZ** : standards des distributions Linux, sauvegardes serveur et paquets open source.
+- **ISO / CAB / VHD / ARJ** : images disque et anciens conteneurs d'archivage.
 
-Bien que le format `.zip` soit universellement répandu, les développeurs et les professionnels de la création numérique sont quotidiennement confrontés à des formats plus performants ou spécialisés :
-- **7Z (`.7z`)** : Propose des taux de compression exceptionnels grâce à l'algorithme LZMA, économisant des gigaoctets de bande passante lors de la diffusion de logiciels et de jeux de données massifs.
-- **RAR (`.rar`)** : Toujours très utilisé dans l'industrie du jeu vidéo, la distribution de médias et les réseaux d'entreprises sous Windows.
-- **TAR / GZ / BZ2 / XZ** : Les standards incontournables des distributions Linux, des sauvegardes de serveurs et des paquets open source.
-- **ISO / CAB / VHD / ARJ** : Images disques et formats d'archivage historiques.
+## Ce que change l'intégration au clic droit
 
-Ouvrir ces différents formats ne devrait pas nécessiter d'installer trois logiciels séparés ni d'apprendre des commandes de terminal ésotériques.
+Quand on extrait un fichier, on est déjà positionné dans le bon dossier Finder. Lancer une app séparée n'apporte pas grand-chose.
 
----
+### 1. Deux modes d'extraction clairs
+Le clic droit sur une archive propose :
+- **Extraire dans le dossier actuel** : pratique quand l'archive contient déjà un dossier racine unique, pour éviter un niveau d'imbrication inutile.
+- **Extraire dans un sous-dossier dédié** : crée automatiquement un répertoire au nom de l'archive pour éviter les fichiers éparpillés sur le bureau ou dans Téléchargements.
 
-## L'avantage du clic droit : Pourquoi l'intégration contextuelle l'emporte
+### 2. Plus de 30 formats pris en charge
+`7Z`, `ZIP`, `RAR`, `TAR`, `GZIP`, `BZIP2`, `XZ`, `ISO`, `CAB`, `ARJ`, `LZIP`, `VHD`, etc. De quoi gérer aussi bien une archive Linux qu'une sauvegarde Windows ancienne sans empiler plusieurs apps.
 
-Lorsque vous désirez décompresser un fichier, votre attention est portée sur **votre emplacement actuel dans le Finder**. Vous n'avez aucune envie de basculer vers une application tierce.
-
-Avec [ZipGo](https://apps.apple.com/app/id6799313183), la décompression fait partie intégrante de votre menu contextuel :
-
-### 1. Extraire dans le dossier actuel vs Extraire dans un dossier dédié
-Un clic droit sur n'importe quel fichier compressé vous propose deux choix ergonomiques :
-- **Extraire dans le dossier actuel** : Idéal si l'archive encapsule déjà un dossier racine propre, évitant ainsi un niveau d'imbrication inutile.
-- **Extraire dans un sous-dossier dédié (portant le nom de l'archive)** : Vous protège contre le désastre des « bombes d'archives », où des dizaines de fichiers en vrac viennent saturer votre bureau ou vos téléchargements. ZipGo crée automatiquement un dossier net et y dépose l'intégralité du contenu.
-
-### 2. Prise en charge universelle de plus de 30 formats
-ZipGo décompresse sans broncher plus de 30 extensions d'archives :
-`7Z`, `ZIP`, `RAR`, `TAR`, `GZIP`, `BZIP2`, `XZ`, `ISO`, `CAB`, `ARJ`, `LZIP`, `VHD`, etc. Qu'il s'agisse d'une image disque Linux ou d'une ancienne sauvegarde issue d'un serveur d'entreprise, ZipGo la prend en charge instantanément.
-
-### 3. Performances maximales et optimisation Apple Silicon
-Développé en Swift moderne et tirant parti du multithreading natif, ZipGo décompresse les archives de plusieurs gigaoctets à pleine vitesse sur les puces Apple Silicon (M1, M2, M3, M4), terminant en quelques secondes ce que les outils d'ancienne génération mettaient des minutes à extraire.
+### 3. Développé en Swift pour Apple Silicon
+ZipGo exploite le multithreading natif sur Apple Silicon (M1 à M4) pour extraire des archives de plusieurs gigaoctets sans traîner.
 
 ---
 
-## Comment configurer la décompression au clic droit sur macOS
+## Configuration initiale
 
-1. Téléchargez **ZipGo** depuis le [Mac App Store](https://apps.apple.com/app/id6799313183).
-2. Lancez ZipGo et autorisez l'extension Finder dans *Réglages Système > Extensions*.
-3. Faites un clic droit sur n'importe quel fichier `.rar`, `.7z` ou `.zip` dans le Finder et choisissez votre destination d'extraction.
+1. Installez **ZipGo** sur votre Mac.
+2. Lancez l'app et activez l'extension Finder dans *Réglages Système > Extensions*.
+3. Faites un clic droit sur un fichier `.rar`, `.7z` ou `.zip` et choisissez la destination.
 
----
-
-## Conclusion
-
-Vous n'avez pas besoin d'encombrer votre Dock avec des logiciels d'archivage lourds ni de subir des fenêtres parasites. Avec ZipGo, la décompression professionnelle se trouve exactement à sa place : dans votre menu contextuel habituel.
-
-[Installez ZipGo depuis le Mac App Store](https://apps.apple.com/app/id6799313183) et rendez la gestion de vos fichiers compressés instantanée et fluide.
+À noter : tant que l'extension Finder n'est pas activée manuellement dans *Réglages Système > Extensions*, le sous-menu n'apparaît pas au clic droit. C'est une restriction de sécurité standard de macOS pour toutes les extensions Finder Sync.

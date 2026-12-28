@@ -1,83 +1,45 @@
 ---
 layout: ../../../layouts/BlogPostLayout.astro
-title: "Schluss mit Riesen-Icons: Zeilen, Spalten und Icon-Größen im Mac-Launchpad anpassen"
+title: "Zeilen, Spalten und Icon-Größen im Mac-Launchpad anpassen"
 date: "2025-03-04"
-description: "Frustriert über riesige Icons und verschwendeten Bildschirmplatz auf 4K- oder Ultrawide-Monitoren? So befreien Sie sich von Apples starrem 5×7-Raster und passen Rasterdichte und Symbolgrößen mit AppPad an."
+description: "Auf 4K- und Ultrawide-Monitoren wirkt das klassische 5×7-Launchpad-Raster unnötig klobig. Warum Terminal-Tweaks oft Ordner zerschießen und wie sich Rasterdichte und Icon-Größe mit AppPad sauber einstellen lassen."
 tags: ["AppPad", "Launchpad Raster", "macOS Bildschirmplatz", "Icon Größe Mac", "Launchpad Zeilen Spalten", "Ultrawide Monitor", "macOS"]
 product: "AppPad"
 locale: "de"
 ---
 
-Wer seinen Mac an ein 27-Zoll-4K-Display, ein 5K Studio Display oder einen 34-Zoll-Ultrawide-Monitor anschließt, kennt den visuellen Schock des klassischen macOS-Launchpads:
+Wer einen Mac an einem 27-Zoll-4K-Monitor, einem 5K Studio Display oder einem 34-Zoll-Ultrawide betreibt, merkt beim Öffnen des klassischen macOS-Launchpads sofort, dass die Proportionen nicht für große Schreibtischmonitore gedacht sind. Große Symbole, breite Abstände, ungenutzte Ränder – auf einem Display, das problemlos 70 Programme übersichtlich unterbringen könnte, zeigt Apple im Standard nur 35.
 
-Über die gigantische Bildschirmfläche verteilt macOS eine Handvoll comichaft vergrößerter App-Symbole. Links und rechts klaffen riesige schwarze Ränder, die mehr als 60 % der sichtbaren Fläche ungenutzt lassen – als hätte man die iPad-Oberfläche lieblos auf eine Werbetafel hochskaliert.
+In den Systemeinstellungen fehlt jede Option für Zeilen, Spalten oder Symbolgröße.
 
-Besonders ärgerlich: **macOS bietet in den Systemeinstellungen keinerlei Optionen, um die Rasterdichte, Zeilen, Spalten oder Icon-Größen anzupassen.**
+## Warum das feste 5×7-Raster und Terminal-Hacks nerven
 
-Früher behalfen sich Power-User mit kryptischen Terminal-Befehlen, um das Raster künstlich zu stauchen. Doch diese Hacks zerstörten regelmäßig mühevoll sortierte Ordnerstrukturen und wurden bei jedem macOS-Update kommentarlos zurückgesetzt.
+Im Standard-Launchpad ist das Layout auf **5 Zeilen × 7 Spalten (35 Symbole pro Seite)** festgelegt. Auf einem 13-Zoll-Book ist das brauchbar, auf größeren Bildschirmen verteilt man seine Programme unnötig über drei oder vier Seiten und muss ständig blättern.
 
-Mit [AppPad](https://fineusing.com/installer/AppPad-Installer.dmg) lösen Sie dieses Problem über native Schieberegler direkt in einer intuitiven Benutzeroberfläche.
+Lange Zeit kursierten dafür die bekannten `defaults`-Befehle im Terminal:
 
----
+```bash
+defaults write com.apple.dock springboard-columns 10
+defaults write com.apple.dock springboard-rows 8
+killall Dock
+```
 
-## Warum Apples starres 5×7-Raster modernen Displays nicht gerecht wird
+Das hat zwei unangenehme Nebenwirkungen: Erstens lösen größere macOS-Updates oder ein Zurücksetzen des Dock-Layouts die Einstellung regelmäßig wieder auf. Zweitens kann ein geändertes Raster bestehende Ordner auflösen und alle Apps neu durcheinanderwürfeln – ärgerlich, wenn man seine Sortierung gerade erst gepflegt hat.
 
-Im standardmäßigen macOS-Launchpad hat Apple das Raster auf **5 Zeilen mal 7 Spalten (maximal 35 Symbole pro Seite)** festgenagelt.
+## Raster und Symbolgröße mit AppPad steuern
 
-Für zeitgemäße Mac-Arbeitsplätze bringt dieses Korsett gravierende Nachteile:
+Mit [AppPad](https://fineusing.com/installer/AppPad-Installer.dmg) läuft die Anpassung direkt über Schieberegler in der eigenen Oberfläche, ohne das Dock neu zu starten oder in Systemdateien herumzuschreiben.
 
-1. **Massive Platzverschwendung**: Auf einem hochauflösenden Retina-Bildschirm stünden genug Pixel bereit, um 70 bis 80 Programme übersichtlich auf einer einzigen Seite anzuzeigen. Stattdessen zwingt Apple Nutzer dazu, ständig durch drei bis vier spärlich gefüllte Seiten zu wischen.
-2. **Ermüdende Blickwege**: Übergroße Icons mit riesigen Abständen zwingen Augen und Kopf zu ständigen Suchbewegungen, um ein Werkzeug zu finden.
-3. **Fragile Terminal-Befehle**: Viele Anwender versuchten ihr Glück mit versteckten Dock-Befehlen im Terminal:
-   ```bash
-   defaults write com.apple.dock springboard-columns 10
-   defaults write com.apple.dock springboard-rows 8
-   killall Dock
-   ```
-   Dieser Trick hatte gravierende Nebenwirkungen: Bei jedem Systemupdate oder Dock-Neustart sprang das Layout zurück. Schlimmer noch: Die Befehle lösten häufig zuvor angelegte Ordner auf und verteilten alle Apps chaotisch über sämtliche Seiten.
+- **Zeilen und Spalten frei wählbar**: Von lockeren `4×6` bis zu kompakten `7×10` oder breiter. 60 bis 70 häufig genutzte Programme passen so auf eine einzige Seite, ohne dass man Ordner erst öffnen muss.
+- **Unabhängige Icon-Größe**: Symbolgröße und Abstände lassen sich getrennt von der Rasterdichte skalieren. Auf Retina-Displays bleiben Schrift und Icons auch in kleineren Stufen sauber lesbar.
+- **Fenstermodus für große Monitore**: Wer das Launchpad nicht bildschirmfüllend öffnen möchte, kann ein kompaktes schwebendes Fenster nutzen, ohne laufende Arbeit im Hintergrund komplett zu verdecken.
 
----
+## Drei Ausgangskonfigurationen zum Ausprobieren
 
-## Die AppPad-Lösung: Volle Kontrolle über Raster und Symbole
+| Display | Sinnvolles Raster | Symbolgröße |
+| :--- | :--- | :--- |
+| 13–14 Zoll MacBook | 5×7 oder 6×8 | Mittel |
+| 27 Zoll 4K / 5K Studio Display | 6×9 oder 7×10 | Kompakt bis Mittel |
+| 34–49 Zoll Ultrawide | 6×12 oder Fenstermodus | Kompakt |
 
-[AppPad](https://fineusing.com/installer/AppPad-Installer.dmg) gibt Ihnen die volle gestalterische Freiheit über Schieberegler in den Einstellungen zurück:
-
-### 1. Flexible Zeilen- und Spaltenanzahl
-- **Freie Rasterwahl**: Stellen Sie das Raster stufenlos von lockeren 4×6 bis hin zu kompakten **7 Zeilen × 10 Spalten** (oder breiter) ein.
-- **Alles auf einer Seite**: Wenn Sie 60 bis 70 Programme regelmäßig nutzen, passen diese in einem 7×10-Raster **komplett auf eine einzige Übersichtsseite** – lästiges Umblättern entfällt.
-- **Keine Dock-Abstürze**: Alle Änderungen werden in Echtzeit mit flüssigen Animationen übernommen. Kein Terminal, kein Neustart des Dock-Prozesses und kein Risiko für Ihre Ordner.
-
-### 2. Unabhängige Skalierung der Icon-Größe
-- Passen Sie die Symbolgröße stufenlos zwischen Kompakt, Standard und Großzügig an.
-- Dank nativer Vektor-Rendering-Pipelines für Retina-Displays bleiben Beschriftungen und Kanten auch bei minimaler Skalierung gestochen scharf.
-
----
-
-## 3 ideale Raster-Konfigurationen für Ihren Mac
-
-Je nach verwendetem Display empfehlen sich folgende Konfigurationen:
-
-### Setup 1: 13-Zoll / 14-Zoll MacBook
-- **Raster**: 5 Zeilen × 7 Spalten oder 6 Zeilen × 8 Spalten
-- **Symbolgröße**: Mittel / Standard
-- **Ergebnis**: Aufgeräumte Optik mit ausreichend Freiraum, ohne den kompakten Laptop-Bildschirm zu überladen.
-
-### Setup 2: 27-Zoll-4K-Monitor oder 5K Studio Display
-- **Raster**: 6 Zeilen × 9 Spalten oder 7 Zeilen × 10 Spalten
-- **Symbolgröße**: Kompakt bis Mittel
-- **Ergebnis**: Nutzt die Pixeldichte moderner Monitore voll aus. Die unschönen schwarzen Ränder verschwinden, und Ihr Software-Arsenal liegt direkt im Blickfeld.
-
-### Setup 3: 34-Zoll bis 49-Zoll Ultrawide-Workstations
-- **Raster**: 6 Zeilen × 12 Spalten oder der **AppPad-Fenstermodus**
-- **Symbolgröße**: Kompakt
-- **Ergebnis**: Schluss mit unproportionalem Vollbild-Widerstand auf Breitbildmonitoren. Im schwebenden Fenstermodus öffnet sich ein kompaktes App-Raster direkt neben dem Mauszeiger, ohne geöffnete Dokumente im Hintergrund zu verdecken.
-
----
-
-## Fazit
-
-Sie haben in ein hochauflösendes Mac-Display investiert – Ihr Anwendungs-Starter sollte diesen Bildschirmplatz respektieren und nicht vergeuden.
-
-Befreien Sie sich vom starren 5×7-Raster. Passen Sie Dichte, Abstände und Symbolgrößen genau an Ihre Arbeitsweise an.
-
-[Laden Sie AppPad für macOS herunter](https://fineusing.com/installer/AppPad-Installer.dmg) und richten Sie sich noch heute Ihr individuelles App-Raster ein.
+Ein kleiner Erfahrungswert: Übertreiben Sie die Dichte nicht auf den ersten Blick. Ein `7×10`-Raster sieht auf einem 27-Zoll-Display zunächst sehr voll aus, funktioniert im Alltag aber gut, sobald man nur noch die regelmäßig genutzten Apps vorne liegen hat und seltene Helfer in Ordner schiebt. Wer ohnehin lieber tippt als klickt, bleibt für Einzelfälle bei Spotlight – ein dichteres Raster lohnt sich vor allem dann, wenn man Programme visuell wiederfinden möchte.

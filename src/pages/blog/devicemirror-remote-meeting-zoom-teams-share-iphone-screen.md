@@ -1,69 +1,32 @@
 ---
 layout: ../../layouts/BlogPostLayout.astro
-title: "Share iPhone Screens in Zoom and Teams Like a Pro: The Clean Mac Mirroring Setup"
+title: "Share an iPhone Screen in Zoom or Teams via Mac"
 date: "2026-10-28"
-description: "Ditch audio feedback screeching and embarrassing notification leaks during remote meetings. Learn how to mirror iOS to a macOS window and share it cleanly in Zoom, Microsoft Teams, and Google Meet."
+description: "Avoid audio feedback loops and awkward desktop leaks during mobile app demos by mirroring your iPhone into a Mac window and sharing only that window."
 tags: ["DeviceMirror", "Remote Work", "Zoom", "Microsoft Teams", "Screen Sharing", "App Demo", "Product Management"]
 product: "DeviceMirror"
 ---
 
-Product managers, mobile engineers, and designers regularly demo iOS apps across remote meetings in Zoom, Microsoft Teams, and Google Meet.
+Demoing a mobile app on Zoom, Teams, or Google Meet goes sideways in two predictable ways: either you join the call on your phone too and trigger an ear-splitting audio feedback loop, or you share your whole Mac screen and accidentally flash Slack messages and browser tabs to the whole room.
 
-Unfortunately, the default approach often triggers familiar embarrassments:
-
-1. **The Audio Feedback Screech**: A presenter joins the meeting from both their Mac and their phone. Because both microphones and speakers are in the same room, a deafening audio feedback loop erupts within seconds.
-2. **Notification Privacy Exposure**: Sharing an entire mobile screen means personal text messages, banking alerts, or family calendar reminders pop up across the top of the display in full view of clients and executives.
-3. **Loss of Meeting Control**: While your phone's screen is broadcast, you cannot monitor the meeting chat, glance at attendee hands, or review your speaker notes on your computer.
-
-The professional standard is to **use your Mac as the single control hub**: mirror your iPhone to an isolated application window on your Mac desktop, and share only that specific window.
-
----
-
-## Architecture of a Professional Demo Setup
-
-Using [DeviceMirror](https://apps.apple.com/app/id1598771178), your meeting workflow transforms into an isolated, controlled pipeline:
+The cleaner pattern is to keep your Mac as the only meeting participant, mirror the iPhone into its own window, and share *only* that window.
 
 ```text
-[Physical iPhone Interaction] ──(USB Direct / 5GHz Wi-Fi)──> [macOS: DeviceMirror Window]
-                                                                        │
-                                                                        ▼ (Select "Share Window")
-[Zoom / Teams / Google Meet] ──> Broadcasts ONLY the DeviceMirror canvas!
-                                 (Your desktop, Slack messages, and notes stay 100% private)
+[iPhone] ──(USB / 5 GHz Wi-Fi)──> [DeviceMirror Window]
+                                           │
+                                           ▼  (Share Window only)
+                                 [Zoom / Teams / Meet]
 ```
 
-This setup delivers three immediate benefits:
-- **Zero Audio Feedback**: Your phone never joins the meeting room. Audio flows through your Mac headset or USB microphone exclusively.
-- **Bulletproof Privacy**: By sharing only the DeviceMirror window, incoming macOS notifications, email alerts, and browser tabs remain invisible to attendees.
-- **Multitasking Freedom**: Position your mirrored iOS window on one side of your monitor, and place meeting notes, user feedback rubrics, or codebase references on the other.
+## Setup Steps
 
----
+1. **Mirror the phone to a window**: Connect your iPhone over USB-C (or the same Wi-Fi network) and open DeviceMirror. Resize the window so text stays readable for attendees on smaller laptops.
+2. **Share the window, not Desktop 1**: In Zoom, Teams, or Meet, click **Share Screen**, switch to the **Window** tab, and pick **DeviceMirror**. Check **Share System Audio** / **Include Computer Sound** if the demo includes app sounds or video.
+3. **Keep Focus mode on**: Sharing only the DeviceMirror window hides your *macOS* notifications and notes—it does **not** hide banners arriving on the iPhone itself. Turn on Do Not Disturb / Focus on the phone before the call starts.
+4. **Grab follow-up stills easily**: If someone asks for a copy of a specific screen, use the window's screenshot button to drop a PNG straight onto your Desktop instead of breaking flow to AirDrop.
 
-## Step-by-Step Setup: Zoom, Teams, and Google Meet
+## On Hotel or Crowded Office Wi-Fi
 
-### Step 1: Launch and Frame Your Feed
-1. Connect your iPhone to your Mac via USB-C (or ensure both are on the same Wi-Fi network).
-2. Launch **DeviceMirror**. Your iOS screen appears immediately in a dedicated desktop window.
-3. Resize the window to a clean 1080p canvas so UI elements remain legible for participants on smaller laptop screens.
+Video calls already compete for Wi-Fi airtime. Running wireless AirPlay at the same time often drops frames or makes audio stutter. Plugging the iPhone into your Mac with a USB cable moves the mirroring feed onto the wire so your Wi-Fi card only handles the video call.
 
-### Step 2: Share the Specific Application Window
-Open your meeting software (Zoom, Teams, or Google Meet):
-- Click **Share Screen**.
-- **Important**: Do not share "Desktop 1" or "Entire Screen." Switch to the **Window** tab.
-- Select the **DeviceMirror** window.
-- If your app contains audio prompts, sound effects, or video elements, check **Share System Audio** (or "Include Computer Sound").
-- Click **Share**.
-
-### Step 3: Present with Confidence
-Attendees now see a crisp, edge-to-edge iOS display updating smoothly at 60FPS:
-- You navigate on your physical phone naturally while maintaining eye contact with your Mac webcam.
-- If a stakeholder requests a slide or screen grab ("Can you capture that checkout screen?"), click the **Screenshot** button on DeviceMirror's toolbar. An uncompressed PNG saves directly to your desktop, ready to share immediately after the call.
-
----
-
-## High-Pressure Tip: Weak Wi-Fi & Hotel Networks
-
-On hotel Wi-Fi or congested shared office networks, video calls already saturate your available upload bandwidth. Attempting to run wireless AirPlay alongside video conferencing frequently results in choppy frame rates and dropped audio.
-
-**The Fix**: Plug your iPhone directly into your Mac with a USB cable. 
-
-The heavy video and audio streams travel over the physical USB bus without consuming any local Wi-Fi airtime. Your wireless card focuses 100% of its bandwidth on transmitting your Zoom or Teams stream, ensuring your presentation stays sharp and responsive under adverse network conditions.
+Zoom does include its own built-in iPhone AirPlay sharing option if you only need an occasional quick demo over home Wi-Fi. Mirroring to a standalone Mac window is mainly better when you need USB reliability, want to demo across Teams/Meet consistently, or want to keep your speaker notes beside the phone feed.

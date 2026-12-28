@@ -1,44 +1,29 @@
 ---
 layout: ../../../layouts/BlogPostLayout.astro
-title: "Décompression par lots sur Mac : Comment décompresser des dizaines de ZIP dans des sous-dossiers organisés"
+title: "Décompression par lots sur Mac : extraire des dizaines de ZIP dans des sous-dossiers organisés"
 date: "2026-10-19"
-description: "Évitez le cauchemar du bureau envahi de fichiers en vrac lors de la décompression multiple. Apprenez à extraire par lots vos archives dans des sous-dossiers dédiés sur Mac avec ZipGo."
+description: "Évitez le bureau envahi de fichiers en vrac lors de l'extraction de multiples archives. Méthode propre pour extraire par lots dans des sous-dossiers dédiés sur macOS avec ZipGo."
 tags: ["ZipGo", "macOS", "Traitement par lots", "Productivité", "Organisation Finder", "Décompresser ZIP"]
 product: "ZipGo"
 locale: "fr"
 ---
 
-Si vous êtes photographe, graphiste, monteur vidéo, créateur 3D ou chercheur, vous téléchargez régulièrement des volumes considérables d'archives compressées :
+Si vous récupérez régulièrement des lots d'archives — photos de client, packs d'icônes, effets sonores, dossiers de factures ou rendus étudiants — vous connaissez le piège classique du double-clic multiple dans le Finder.
 
-- 40 archives ZIP de photos de mariage transmises par un stockage cloud.
-- 25 bibliothèques d'effets sonores ou packs d'icônes vectorielles.
-- 50 devoirs d'étudiants ou lots de factures hebdomadaires.
+Lorsque l'**Utilitaire d'archive** de macOS traite 20 fichiers `.zip` qui ne contiennent pas déjà un dossier racine, il extrait le contenu brut directement dans le répertoire courant. Vingt archives de quinze fichiers déversent **300 fichiers en vrac** d'un coup, avec collisions de noms (`index.html`, `README.md`, `Cover.jpg`) et vingt minutes perdues à tout retrier.
 
-Tout utilisateur de Mac ayant déjà sélectionné 20 fichiers `.zip` d'un coup avant de double-cliquer a vécu le cauchemar redouté de **« l'explosion de fichiers sur le bureau »** :
+## Pourquoi l'Utilitaire d'archive gère mal les lots
 
-Parce que l'**Utilitaire d'archive** par défaut de macOS extrait le contenu brut directement dans le dossier parent actif, 20 archives renfermant chacune 15 documents vont subitement déverser **300 fichiers épars et non triés** sur votre écran.
+1. **Pas de sous-dossier forcé** : si l'archive a été créée à partir de fichiers sélectionnés à plat, macOS extrait tout à côté du `.zip`. Sur 30 archives, tout se mélange.
+2. **Parallélisme non régulé** : double-cliquer sur 30 archives lance des dizaines d'extractions concurrentes sur le disque et le CPU, ce qui fige parfois brièvement le Finder.
+3. **Aucun ménage optionnel** : les 30 archives source restent mêlées aux dossiers extraits.
 
-Votre fond d'écran disparaît sous un amas d'icônes superposées. Les documents portant des noms identiques (comme `index.html`, `README.md` ou `Cover.jpg`) s'écrasent mutuellement ou déclenchent une cascade d'alertes de remplacement. Vous perdez ensuite vingt minutes à tenter d'annuler le désastre, à créer manuellement des dossiers et à trier chaque élément un par un.
+## Le contournement au Terminal : la boucle shell
 
-Voici comment décompresser par lots des dizaines ou des centaines d'archives simultanément sous macOS tout en maintenant chaque projet parfaitement ordonné dans son propre sous-dossier dédié.
-
----
-
-## Pourquoi l'outil natif de macOS échoue sur les extractions multiples
-
-L'Utilitaire d'archive intégré à Apple ne propose pratiquement aucune intelligence de traitement pour les volumes importants :
-1. **Aucun isolement forcé en sous-dossier** : Si une archive ne contient pas de dossier racine interne (c'est-à-dire si son créateur a sélectionné des fichiers volants avant de cliquer sur Compresser), l'Utilitaire d'archive déverse ces fichiers directement à côté de l'archive source. Si vous traitez 30 archives d'un coup, leurs contenus s'entremêlent irrémédiablement.
-2. **Gel du système par parallélisme sauvage** : Double-cliquer sur 30 archives déclenche 30 processus concurrents qui se disputent les accès disques (I/O) et les cœurs du processeur, provoquant souvent la roue multicolore et le blocage temporaire du Finder.
-3. **Aucun nettoyage automatique après extraction** : Une fois l'opération terminée, vous vous retrouvez avec 30 fichiers `.zip` résiduels mélangés aux nouveaux répertoires, encombrant inutilement votre dossier Téléchargements.
-
----
-
-## La boucle en ligne de commande : Le palliatif des développeurs
-
-Les habitués du Terminal contournent souvent ce problème grâce à une boucle shell :
+Dans un shell zsh/bash, une boucle simple fonctionne très bien pour du `.zip` pur :
 
 ```bash
-# Boucle zsh/bash pour extraire chaque fichier zip dans son propre répertoire
+# Extrait chaque archive .zip dans un dossier à son nom
 for file in *.zip; do
     folder="${file%.zip}"
     mkdir -p "$folder"
@@ -46,38 +31,30 @@ for file in *.zip; do
 done
 ```
 
-### Pourquoi cette méthode n'est pas adaptée au travail créatif quotidien :
-- Elle ne fonctionne que pour les fichiers `.zip`. Si votre lot comporte un mélange de `.zip`, `.rar` et `.7z`, le script s'interrompt avec des erreurs.
-- Dès qu'un nom de fichier contient des espaces, des accents ou des caractères spéciaux, la substitution shell risque de générer des chemins invalides.
-- Le Terminal ne fournit aucune barre de progression visuelle ni retour d'état clair pour suivre l'avancement du traitement.
+Avec les guillemets, les espaces dans les noms de fichiers sont bien gérés. En revanche, cette boucle montre vite ses limites au quotidien :
+- elle ne traite que le `.zip` (pas de `.rar` ni de `.7z` dans le même lot sans appeler d'autres binaires CLI) ;
+- aucune barre de progression ni file d'attente unifiée ;
+- les encodages d'archives créées sous Windows ou d'anciennes locales demandent des drapeaux supplémentaires.
 
----
+## Extraction par lots dans des sous-dossiers avec ZipGo
 
-## La solution parfaite : L'extraction par lots au clic droit avec ZipGo
+[ZipGo](https://apps.apple.com/app/id6799313183) intègre directement le traitement par lots dans le menu contextuel du Finder.
 
-[ZipGo](https://apps.apple.com/app/id6799313183) a été conçu pour traiter des flux de travail volumineux avec rigueur, directement depuis le menu contextuel du Finder.
-
-### Comment décompresser des dizaines de fichiers dans des sous-dossiers dédiés :
-
-1. Dans le Finder, sélectionnez l'ensemble des archives à décompresser (vous pouvez combiner sans contrainte des formats `.zip`, `.rar`, `.7z`, `.tar.gz`, etc.).
-2. Faites un **clic droit** et choisissez **Extraire chaque archive dans un sous-dossier séparé** (ou configurez ce comportement comme action par défaut au double-clic dans les Préférences de ZipGo).
-3. ZipGo prend immédiatement en charge la file d'attente en arrière-plan :
-   - Pour chaque archive (par exemple `Projet_01.zip`, `Projet_02.rar`), ZipGo génère automatiquement un dossier propre portant le nom exact de l'archive (`Projet_01/`, `Projet_02/`).
-   - L'ensemble des documents internes y est extrait de façon étanche.
-   - Aucun fichier volant ne vient polluer votre bureau ou vos téléchargements.
-   - Aucun risque de conflit de nom ni de fichier écrasé par inadvertance.
+1. Sélectionnez les archives à extraire (`.zip`, `.rar`, `.7z`, `.tar.gz` peuvent être mélangés).
+2. Faites un **clic droit** et choisissez **Extraire chaque archive dans un sous-dossier séparé** (option aussi configurable comme action par défaut au double-clic).
+3. ZipGo enfile les tâches en arrière-plan et crée un sous-dossier portant le nom de chaque archive.
 
 ```text
-Avant (Le chaos des fichiers éparpillés) :
+Avant (fichiers extraits à plat) :
 📁 Téléchargements/
 ├── Photos_01.zip
 ├── Photos_02.zip
-├── DSC_0001.JPG  <-- fichier volant
-├── DSC_0002.JPG  <-- fichier volant
-├── metadata.xml  <-- fichier écrasé !
-└── DSC_0003.JPG  <-- fichier volant
+├── DSC_0001.JPG  <-- en vrac
+├── DSC_0002.JPG  <-- en vrac
+├── metadata.xml  <-- écrasé
+└── DSC_0003.JPG  <-- en vrac
 
-Après (L'organisation impeccable avec ZipGo) :
+Après (un sous-dossier par archive avec ZipGo) :
 📁 Téléchargements/
 ├── 📁 Photos_01/
 │   ├── DSC_0001.JPG
@@ -88,18 +65,17 @@ Après (L'organisation impeccable avec ZipGo) :
     └── metadata.xml
 ```
 
-### Gestion intelligente des ressources processeur :
-ZipGo s'appuie sur la technologie **Grand Central Dispatch (GCD)** d'Apple pour répartir équitablement les tâches de décompression entre les cœurs de haute performance et les cœurs à haute efficacité énergétique, garantissant une réactivité fluide de votre Mac sans jamais bloquer l'interface.
+La file d'attente s'appuie sur **Grand Central Dispatch (GCD)** pour répartir le travail entre cœurs haute performance et cœurs haute efficacité, sans bloquer l'interface.
 
 ---
 
-## Comparatif pour le traitement d'archives par lots
+## Comparatif rapide
 
-| Fonctionnalité | Utilitaire d'archive macOS | Script shell Terminal | ZipGo |
+| Fonctionnalité | Utilitaire d'archive macOS | Boucle shell Terminal | ZipGo |
 | :--- | :--- | :--- | :--- |
-| **Extraction en sous-dossiers isolés** | ❌ Déverse les fichiers en vrac | ⚠️ Nécessite un script manuel | ✅ Option en 1 clic au clic droit |
-| **Prise en charge multi-format (.zip, .rar, .7z)** | ❌ Échoue sur RAR et 7Z | ❌ Nécessite plusieurs binaires CLI | ✅ Compatible avec plus de 30 formats |
-| **Fluidité et réactivité du système** | Risque de blocage (roue multicolore) | Aucun retour visuel | File d'attente optimisée avec barre d'état |
-| **Préservation des métadonnées** | Aléatoire | Perte fréquente des dates de création | Préservation intégrale des dates APFS |
+| **Sous-dossier isolé par archive** | ❌ Extrait à plat si pas de racine | ⚠️ Script manuel | ✅ Option directe au clic droit |
+| **Mélange de formats (.zip, .rar, .7z)** | ❌ ZIP uniquement | ❌ Plusieurs outils CLI requis | ✅ Plus de 30 formats |
+| **File d'attente et progression** | Risque de saturation I/O | Aucune barre de progression | File d'attente avec barre d'état |
+| **Dates et métadonnées** | Variable | Dépend de l'outil utilisé | Conservation des métadonnées APFS |
 
-Ne laissez plus les téléchargements massifs dévaster votre bureau. Installez [ZipGo sur le Mac App Store](https://apps.apple.com/app/id6799313183) et gardez un système parfaitement structuré en toute circonstance.
+Règle simple pour garder un dossier Téléchargements lisible : laissez « extraire dans un sous-dossier » comme comportement par défaut pour les lots, et réservez l'extraction directe au dossier courant aux archives dont vous savez déjà qu'elles contiennent un unique répertoire racine propre.

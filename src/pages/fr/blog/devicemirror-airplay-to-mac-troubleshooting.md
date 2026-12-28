@@ -1,22 +1,22 @@
 ---
 layout: ../../../layouts/BlogPostLayout.astro
-title: "AirPlay vers Mac ne fonctionne pas ou n'est pas pris en charge ? Le guide de dépannage complet"
+title: "AirPlay vers Mac ne fonctionne pas ou est absent ? Causes et dépannage"
 date: "2025-02-17"
-description: "L'option Récepteur AirPlay est introuvable dans Réglages Système ou votre iPhone ne détecte pas votre Mac ? Découvrez les restrictions matérielles d'Apple et comment diffuser avec DeviceMirror."
+description: "Option Récepteur AirPlay absente dans Réglages Système ou iPhone qui ne détecte pas votre Mac ? Restrictions matérielles d'Apple, blocages réseau et alternative USB/Wi-Fi avec DeviceMirror."
 tags: ["DeviceMirror", "AirPlay Mac", "Recopie de l'écran", "Dépannage macOS", "Mise en miroir", "macOS"]
 product: "DeviceMirror"
 locale: "fr"
 ---
 
-Avec l'arrivée de macOS Monterey, Apple a dévoilé une fonctionnalité très attendue : le **Récepteur AirPlay pour Mac**, permettant de diffuser des flux vidéo et audio depuis un iPhone ou un iPad directement sur l'écran d'un ordinateur Apple.
+Depuis macOS Monterey, Apple propose une fonction de **Récepteur AirPlay** intégrée pour afficher l'écran d'un iPhone ou d'un iPad sur un Mac.
 
-Pourtant, d'innombrables utilisateurs ouvrent les Réglages Système de leur Mac pour s'apercevoir que cette option est tout bonnement absente, ou constatent que la liste de recopie de l'écran de leur iPhone tourne indéfiniment dans le vide sans jamais trouver leur machine.
+En pratique, deux cas reviennent sans cesse : l'option est introuvable dans les Réglages Système, ou l'iPhone affiche une roue de recherche infinie sans jamais lister le Mac.
 
-Si vous faites face au problème classique « AirPlay vers Mac ne fonctionne pas », voici un tour d'horizon sans détours des restrictions matérielles imposées par Apple, et la manière de vous en affranchir simplement grâce à [DeviceMirror](https://apps.apple.com/app/id1598771178).
+Voici pourquoi cela arrive et comment contourner le problème, y compris avec un câble USB via [DeviceMirror](https://apps.apple.com/app/id1598771178).
 
-## Le piège masqué : la liste d'exclusion matérielle d'Apple
+## Les restrictions matérielles d'Apple
 
-Beaucoup d'utilisateurs pensent à tort qu'exécuter une version moderne de macOS suffit pour recevoir un flux AirPlay sur leur Mac. En réalité, Apple a strictement restreint la fonction de récepteur AirPlay natif à une sélection très restreinte de machines commercialisées en 2018 ou plus tard :
+Avoir une version récente de macOS ne suffit pas. Le récepteur AirPlay natif est limité à certaines générations matérielles (2018 ou plus récentes selon la gamme) :
 
 - MacBook Pro (2018 et ultérieurs)
 - MacBook Air (2018 et ultérieurs)
@@ -24,41 +24,34 @@ Beaucoup d'utilisateurs pensent à tort qu'exécuter une version moderne de macO
 - Mac mini (2020 et ultérieurs)
 - Mac Pro (2019 et ultérieurs)
 
-Si vous possédez un **MacBook Pro 2015–2017, un iMac 5K 2017 ou un Mac mini 2018** parfaitement fonctionnels et dotés d'écrans spectaculaires, Apple désactive arbitrairement la réception AirPlay native, vous privant de la mise en miroir sans aucune raison technique valable.
+Sur un **MacBook Pro 2015–2017**, un **iMac 5K 2017** ou un **Mac mini 2018**, Apple n'active tout simplement pas la réception AirPlay native — même si le matériel n'a aucun mal à décoder un flux vidéo H.264/HEVC.
 
-## Pourquoi AirPlay échoue ou perd la connexion
+## Pourquoi AirPlay échoue même sur un Mac compatible
 
-Même sur les modèles officiellement pris en charge, les échecs de connexion sans fil restent fréquents :
+1. **Isolation Wi-Fi et réseaux d'entreprise** : les réseaux pros, universitaires ou publics (hôtels, cafés) bloquent souvent les paquets multicast mDNS / Bonjour. L'iPhone ne peut donc pas repérer le Mac sur le réseau local.
+2. **Négociation Bluetooth instable** : la découverte initiale s'appuie sur du Bluetooth Low Energy qui se désynchronise parfois entre deux veilles.
+3. **Pare-feu et VPN** : un VPN actif peut modifier la table de routage locale et empêcher le trafic direct entre les deux appareils.
 
-1. **Isolement Wi-Fi et réseaux d'entreprise** : les réseaux Wi-Fi professionnels ou universitaires bloquent régulièrement les paquets de diffusion mDNS / Bonjour, empêchant tout simplement votre iPhone de découvrir votre Mac sur le réseau local.
-2. **Défaillances de négociation Bluetooth** : la découverte initiale d'Apple repose sur des échanges Bluetooth Low Energy qui se désynchronisent fréquemment.
-3. **Interférences de pare-feu et de VPN** : les VPN d'entreprise réécrivent souvent la table de routage du sous-réseau local, coupant le lien AirPlay direct entre vos appareils.
+## Contourner ces limites avec DeviceMirror
 
-## L'alternative fiable : DeviceMirror
+[DeviceMirror](https://apps.apple.com/app/id1598771178) fonctionne comme un récepteur indépendant, sans dépendre de la liste blanche matérielle d'Apple.
 
-Au lieu de subir les contraintes fermées du système d'Apple, [DeviceMirror](https://apps.apple.com/app/id1598771178) agit comme un récepteur multimédia indépendant et ultra-performant, pensé pour fonctionner sur pratiquement tous les modèles de Mac.
+### 1. Compatible Intel et Apple Silicon
+L'application tourne aussi bien sur d'anciens Mac Intel que sur les puces Apple Silicon (M1 à M4), ce qui redonne un usage pratique aux vieux MacBook et iMac comme écran de démo ou de test mobile.
 
-### 1. Aucune discrimination de modèle
-DeviceMirror s'exécute avec la même fluidité sur les anciens Mac à processeur Intel que sur les puces modernes Apple Silicon (M1 à M4). Il redonne vie à vos anciens MacBook et iMac de bureau en les transformant en écrans secondaires ou en plateformes de jeu mobile sans fil.
-
-### 2. Mode de secours USB intégré : contournez les blocages réseau
-Lorsque l'isolement Wi-Fi, les pare-feu stricts du bureau ou les réseaux saturés des cafés rendent la diffusion sans fil impraticable, DeviceMirror vous permet de relier votre iPhone ou iPad avec un simple câble USB.
+### 2. Mode filaire USB quand le Wi-Fi bloque
+Sur un réseau d'entreprise isolé ou un Wi-Fi saturé, brancher l'iPhone ou l'iPad en USB règle généralement le souci en une seconde :
 - Aucun réseau Wi-Fi requis.
-- Zéro perte de paquets.
-- Une **latence ultra-faible** comparable à un câble d'affichage physique.
+- Pas de perte de paquets mDNS.
+- Latence très faible, proche d'une sortie vidéo filaire.
 
-### 3. Interface fenêtrée dédiée
-Contrairement à la fonction native d'Apple qui monopolise l'écran entier et vous éjecte de votre espace de travail habituel, DeviceMirror s'affiche dans une fenêtre macOS modulable et redimensionnable. Vous pouvez ainsi garder vos notes, votre éditeur de code ou vos applications de messagerie ouverts aux côtés du flux en direct de votre iPhone.
+### 3. Affichage dans une fenêtre redimensionnable
+À la différence du mode plein écran natif d'Apple qui masque le reste de votre espace de travail, DeviceMirror reste dans une fenêtre classique. Pratique pour garder un éditeur de code, des logs ou des notes visibles à côté de l'écran iOS.
 
-## Liste de vérification et dépannage rapide
+## Vérifications rapides avant de conclure à une panne
 
-Si vous cherchez à recopier votre écran immédiatement :
-- [x] **Vérifiez la concordance Wi-Fi** : assurez-vous que les deux appareils partagent la même bande 5 GHz si elle est disponible.
-- [x] **Passez au câble USB** : si la liste sans fil tourne sans fin, branchez votre câble et laissez DeviceMirror gérer le flux instantanément.
-- [x] **Vérifiez le déverrouillage** : votre iPhone doit être déverrouillé au moment où vous initiez la demande de recopie de l'écran.
+- **Même réseau Wi-Fi** : vérifiez que le Mac et l'iPhone sont sur le même SSID (et de préférence en 5 GHz).
+- **Écran déverrouillé** : l'iPhone doit être déverrouillé au lancement de la recopie d'écran.
+- **Basculer en USB** : si la liste sans fil reste vide au bout de quelques secondes ou si un VPN tourne, passez directement au câble plutôt que de réinitialiser vos réglages réseau.
 
-## Conclusion
-
-Vous n'avez pas besoin de racheter un Mac récent pour diffuser l'écran de votre téléphone sur votre ordinateur. Avec DeviceMirror, chaque Mac redevient un récepteur fluide et polyvalent pour vos présentations, vos sessions de jeu et vos médias.
-
-[Téléchargez DeviceMirror sur le Mac App Store](https://apps.apple.com/app/id1598771178) et levez tous vos blocages de recopie d'écran dès aujourd'hui.
+Un bon réflexe en déplacement ou au bureau : gardez un câble Lightning ou USB-C à portée de main. AirPlay fonctionne bien sur un Wi-Fi domestique simple, mais dès qu'un pare-feu d'entreprise, un portail captif ou un VPN entre en jeu, le filaire reste l'option la plus fiable.
