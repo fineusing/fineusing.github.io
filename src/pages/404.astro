@@ -1,0 +1,256 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+
+const products = [
+  { key: "devicemirror", name: "DeviceMirror", icon: "/img/devicemirror-logo.png", href: "/devicemirror.html", tag: "iOS & Android Mirroring & Control" },
+  { key: "aconverter", name: "AConverter", icon: "/img/aconverter-logo.png", href: "/aconverter.html", tag: "All-in-One Audio Converter" },
+  { key: "ntfssync", name: "NTFSSync", icon: "/img/ntfssync-logo.png", href: "/ntfssync.html", tag: "Native NTFS Read/Write on macOS" },
+  { key: "rightly", name: "Rightly", icon: "/img/rightly-logo.png", href: "/rightly.html", tag: "Finder Right-Click Enhancer" },
+  { key: "apppad", name: "AppPad", icon: "/img/apppad-logo.png", href: "/apppad.html", tag: "App Launcher & Deep Uninstaller" },
+  { key: "zipgo", name: "ZipGo", icon: "/img/zipgo-logo.png", href: "/zipgo.html", tag: "Finder Archive Extractor" }
+];
+---
+<SiteLayout lang="en" bodyClass="bg-slate-50 text-slate-900 min-h-screen flex flex-col" enableLangRedirect={false}>
+  <Fragment slot="head">
+    <title>Page Not Found (404) | Fineusing</title>
+    <meta name="robots" content="noindex, follow" />
+    <meta name="description" content="This page has been removed or no longer exists on Fineusing." />
+  </Fragment>
+
+  <header class="w-full bg-white/90 backdrop-blur-md border-b border-gray-100">
+    <div class="max-w-screen-xl flex items-center justify-between mx-auto px-4 py-4">
+      <a id="err-brand" href="/index.html" class="flex items-center space-x-2">
+        <div class="w-8 h-8 bg-slate-900 text-white rounded-lg flex items-center justify-center font-bold">F</div>
+        <span class="self-center text-xl font-bold whitespace-nowrap tracking-tight">Fineusing</span>
+      </a>
+      <a id="err-nav-blog" href="/blog/index.html" class="text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors">
+        Blog
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1 flex flex-col items-center justify-center px-4 py-16 md:py-24">
+    <div class="max-w-3xl w-full text-center">
+      <div class="inline-flex items-center px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold tracking-wider uppercase mb-6">
+        HTTP 404
+      </div>
+      <h1 id="err-title" class="text-3xl md:text-5xl font-bold tracking-tight text-slate-900 mb-4">
+        Page not found
+      </h1>
+      <p id="err-desc" class="text-base md:text-lg text-slate-600 max-w-xl mx-auto mb-8 leading-relaxed">
+        This article or page may have been removed or moved. You can browse our latest guides or jump straight to one of our macOS tools below.
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 mb-14">
+        <a
+          id="err-home-btn"
+          href="/index.html"
+          class="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-slate-900 text-white font-medium text-sm hover:bg-slate-800 transition-colors"
+        >
+          Back to Home
+        </a>
+        <a
+          id="err-blog-btn"
+          href="/blog/index.html"
+          class="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-white text-slate-800 border border-slate-200 font-medium text-sm hover:border-blue-300 hover:text-blue-600 transition-colors"
+        >
+          Browse Blog
+        </a>
+      </div>
+
+      <div class="text-left">
+        <h2 id="err-products-heading" class="text-sm font-semibold uppercase tracking-wider text-slate-500 mb-4 text-center">
+          Explore Fineusing Apps
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+          {products.map((p) => (
+            <a
+              href={p.href}
+              data-product={p.key}
+              class="flex items-center p-4 bg-white rounded-2xl border border-slate-200/80 hover:border-blue-300 hover:shadow-sm transition-all"
+            >
+              <img src={p.icon} alt={`${p.name} icon`} class="w-11 h-11 rounded-xl mr-3 shrink-0" />
+              <div class="min-w-0">
+                <div class="font-semibold text-slate-900 text-sm">{p.name}</div>
+                <div data-tag={p.key} class="text-xs text-slate-500 truncate mt-0.5">{p.tag}</div>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-white border-t border-gray-100 py-8">
+    <div class="max-w-screen-xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-slate-500">
+      <div class="text-xs text-slate-400">&copy; 2025 Fineusing</div>
+      <div class="flex space-x-6">
+        <a id="err-about" href="/about.html" class="hover:text-blue-600 transition-colors">About</a>
+        <a id="err-contact" href="/contact.html" class="hover:text-blue-600 transition-colors">Contact</a>
+        <a id="err-privacy" href="/privacy.html" class="hover:text-blue-600 transition-colors">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script is:inline>
+    (function () {
+      var path = window.location.pathname || "/";
+      var match = path.match(/^\/(cn|tc|ja|fr|de)(?=\/|$)/);
+      var locale = match ? match[1] : "en";
+      if (locale === "en") return;
+
+      var copy = {
+        cn: {
+          htmlLang: "zh-CN",
+          docTitle: "页面未找到 (404) | Fineusing",
+          title: "页面未找到",
+          desc: "你访问的文章或页面可能已被移除或不再存在。你可以返回首页、浏览最新博客指南，或直接查看我们的 macOS 工具。",
+          home: "返回首页",
+          blog: "浏览博客",
+          navBlog: "博客",
+          products: "Fineusing 旗下应用",
+          about: "关于我们",
+          contact: "联系我们",
+          privacy: "隐私政策",
+          tags: {
+            devicemirror: "iOS 与 Android 投屏及反控",
+            aconverter: "全能音视频格式转换工具",
+            ntfssync: "macOS 原生 NTFS 读写工具",
+            rightly: "Finder 右键增强工具",
+            apppad: "启动台替代与深度卸载",
+            zipgo: "Finder 原生右键解压缩"
+          }
+        },
+        tc: {
+          htmlLang: "zh-TW",
+          docTitle: "找不到頁面 (404) | Fineusing",
+          title: "找不到頁面",
+          desc: "你造訪的文章或頁面可能已被移除或不再存在。你可以返回首頁、瀏覽最新部落格指南，或直接查看我們的 macOS 工具。",
+          home: "返回首頁",
+          blog: "瀏覽部落格",
+          navBlog: "部落格",
+          products: "Fineusing 旗下應用",
+          about: "關於我們",
+          contact: "聯絡我們",
+          privacy: "隱私權政策",
+          tags: {
+            devicemirror: "iOS 與 Android 投影及反控",
+            aconverter: "全能音訊與影片格式轉換",
+            ntfssync: "macOS 原生 NTFS 讀寫工具",
+            rightly: "Finder 右鍵增強工具",
+            apppad: "啟動台替代與深度解除安裝",
+            zipgo: "Finder 原生右鍵解壓縮"
+          }
+        },
+        ja: {
+          htmlLang: "ja",
+          docTitle: "ページが見つかりません (404) | Fineusing",
+          title: "ページが見つかりません",
+          desc: "お探しの記事またはページは削除されたか、存在しません。ホームページやブログ、各 macOS アプリから目的のページをご覧ください。",
+          home: "ホームに戻る",
+          blog: "ブログを見る",
+          navBlog: "ブログ",
+          products: "Fineusing のアプリ",
+          about: "私たちについて",
+          contact: "お問い合わせ",
+          privacy: "プライバシー",
+          tags: {
+            devicemirror: "iOS・Android ミラーリングと操作",
+            aconverter: "多機能オーディオ変換ツール",
+            ntfssync: "macOS NTFS 読み書き対応",
+            rightly: "Finder 右クリック拡張",
+            apppad: "Launchpad 代替・完全アンインストール",
+            zipgo: "Finder 右クリック解凍ツール"
+          }
+        },
+        fr: {
+          htmlLang: "fr",
+          docTitle: "Page introuvable (404) | Fineusing",
+          title: "Page introuvable",
+          desc: "Cet article ou cette page a peut-être été supprimé ou déplacé. Retournez à l'accueil, consultez le blog ou explorez nos utilitaires macOS.",
+          home: "Retour à l'accueil",
+          blog: "Voir le blog",
+          navBlog: "Blog",
+          products: "Applications Fineusing",
+          about: "À propos",
+          contact: "Contact",
+          privacy: "Confidentialité",
+          tags: {
+            devicemirror: "Recopie et contrôle iOS & Android",
+            aconverter: "Convertisseur audio tout-en-un",
+            ntfssync: "Lecture/écriture NTFS sur macOS",
+            rightly: "Extensions clic droit Finder",
+            apppad: "Lanceur et désinstalleur d'apps",
+            zipgo: "Décompression native Finder"
+          }
+        },
+        de: {
+          htmlLang: "de",
+          docTitle: "Seite nicht gefunden (404) | Fineusing",
+          title: "Seite nicht gefunden",
+          desc: "Dieser Artikel oder diese Seite wurde möglicherweise entfernt oder verschoben. Kehre zur Startseite zurück, stöbere im Blog oder entdecke unsere macOS-Tools.",
+          home: "Zur Startseite",
+          blog: "Blog ansehen",
+          navBlog: "Blog",
+          products: "Fineusing Apps",
+          about: "Über uns",
+          contact: "Kontakt",
+          privacy: "Datenschutz",
+          tags: {
+            devicemirror: "iOS- & Android-Spiegelung & Steuerung",
+            aconverter: "Vielseitiger Audio-Konverter",
+            ntfssync: "NTFS lesen & schreiben auf macOS",
+            rightly: "Finder-Rechtsklick-Erweiterung",
+            apppad: "App-Launcher & Deinstaller",
+            zipgo: "Finder-Archiv-Entpacker"
+          }
+        }
+      };
+
+      var t = copy[locale];
+      if (!t) return;
+      var base = "/" + locale;
+
+      document.documentElement.lang = t.htmlLang;
+      document.title = t.docTitle;
+
+      var setText = function (id, val) {
+        var el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+      var setHref = function (id, val) {
+        var el = document.getElementById(id);
+        if (el) el.setAttribute("href", val);
+      };
+
+      setText("err-title", t.title);
+      setText("err-desc", t.desc);
+      setText("err-home-btn", t.home);
+      setText("err-blog-btn", t.blog);
+      setText("err-nav-blog", t.navBlog);
+      setText("err-products-heading", t.products);
+      setText("err-about", t.about);
+      setText("err-contact", t.contact);
+      setText("err-privacy", t.privacy);
+
+      setHref("err-brand", base + "/index.html");
+      setHref("err-nav-blog", base + "/blog/index.html");
+      setHref("err-home-btn", base + "/index.html");
+      setHref("err-blog-btn", base + "/blog/index.html");
+      setHref("err-about", base + "/about.html");
+      setHref("err-contact", base + "/contact.html");
+      setHref("err-privacy", base + "/privacy.html");
+
+      var productLinks = document.querySelectorAll("[data-product]");
+      for (var i = 0; i < productLinks.length; i++) {
+        var key = productLinks[i].getAttribute("data-product");
+        productLinks[i].setAttribute("href", base + "/" + key + ".html");
+      }
+      var tagNodes = document.querySelectorAll("[data-tag]");
+      for (var j = 0; j < tagNodes.length; j++) {
+        var tk = tagNodes[j].getAttribute("data-tag");
+        if (t.tags[tk]) tagNodes[j].textContent = t.tags[tk];
+      }
+    })();
+  </script>
+</SiteLayout>
